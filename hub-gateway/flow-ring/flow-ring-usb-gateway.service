@@ -1,0 +1,21 @@
+[Unit]
+Description=Flow Ring USB Gateway
+After=cypher-audio-engine.service
+Wants=cypher-audio-engine.service
+
+[Service]
+Type=simple
+User=cat
+Group=cat
+SupplementaryGroups=dialout
+WorkingDirectory=/home/cat/flow-ring-gateway
+RuntimeDirectory=cypher
+RuntimeDirectoryMode=0770
+RuntimeDirectoryPreserve=yes
+ExecStart=/home/cat/flow-ring-gateway/.venv/bin/python /home/cat/flow-ring-gateway/usb_serial_gateway.py --config /home/cat/flow-ring-gateway/gateway.json
+Restart=always
+RestartSec=1
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,226 @@
+diff --git a/audio-engine/engine.py b/audio-engine/engine.py
+index 61ad0c0..431b887 100644
+--- a/audio-engine/engine.py
++++ b/audio-engine/engine.py
+@@ -52,6 +52,24 @@ SAMPLE_FILES = {
+ }
+ # 叠到主轨上的增益
+ SAMPLE_GAIN = {1: 1.4, 2: 1.4, 3: 1.4, 4: 1.2, 5: 1.6, 6: 1.3}
++RING_EFFECT_FILES = {
++    "snare_impact": "snare_crack.wav",
++    "air_horn": "air_horn.wav",
++    "beat_stutter": "beat_juggle_stutter.wav",
++    "bass_drop": "bass_drop.wav",
++    "whoosh": "whoosh.wav",
++    "scratch": "scratch.wav",
++    "spinback": "spinback.wav",
++}
++RING_EFFECT_GAIN = {
++    "snare_impact": 1.4,
++    "air_horn": 1.4,
++    "beat_stutter": 1.2,
++    "bass_drop": 1.6,
++    "whoosh": 1.2,
++    "scratch": 1.2,
++    "spinback": 1.3,
++}
+ PRELOAD_BEFORE_SEC = 30.0
+ BEATMATCH_MAX_SHIFT = 0.06
+ BEATMATCH_MIN_SHIFT = 0.005
+@@ -378,7 +396,8 @@ class AudioEngineMVP:
+         self._paused = False
+         self._stream: sd.OutputStream | None = None
+         self.samples: dict[int, np.ndarray] = {}
+-        self._one_shot_keys: list[tuple[int, list]] = []  # (key, [buf, pos])
++        self.ring_samples: dict[str, np.ndarray] = {}
++        self._one_shot_keys: list[tuple[int | str, list]] = []  # (key, [buf, pos])
+         self.loops: dict[int, list] = {}
+         self.stem_fx: tuple | None = None
+         # 持久 stem solo（None = 关闭，取值 'vocals'/'drums'/'bass'/'other'）
+@@ -455,10 +474,19 @@ class AudioEngineMVP:
+         self._echo_pos = 0
+ 
+     def _load_samples(self) -> None:
++        loaded_by_name: dict[str, np.ndarray] = {}
+         for key, fname in SAMPLE_FILES.items():
+             path = SAMPLES_DIR / fname
+             if path.is_file():
+-                self.samples[key] = _load_wav_stereo(path)
++                buffer = _load_wav_stereo(path)
++                self.samples[key] = buffer
++                loaded_by_name[fname] = buffer
++        for effect, fname in RING_EFFECT_FILES.items():
++            path = SAMPLES_DIR / fname
++            if fname in loaded_by_name:
++                self.ring_samples[effect] = loaded_by_name[fname]
++            elif path.is_file():
++                self.ring_samples[effect] = _load_wav_stereo(path)
+ 
+     @staticmethod
+     def _cleanup_beatmatch_cache() -> None:
+@@ -3011,6 +3039,25 @@ class AudioEngineMVP:
+                 return {"key": key, "action": kinds[key]}
+         return {"key": key, "error": "invalid_key"}
+ 
++    def ring_status(self) -> dict:
++        with self._lock:
++            missing = sorted(set(RING_EFFECT_FILES) - set(self.ring_samples))
++            return {
++                "ring_audio_ready": not missing,
++                "missing_effects": missing,
++                "loaded_effects": sorted(self.ring_samples),
++            }
++
++    def trigger_effect(self, effect: str) -> dict:
++        with self._lock:
++            if effect not in RING_EFFECT_FILES:
++                return {"effect": effect, "error": "invalid_effect"}
++            buf = self.ring_samples.get(effect)
++            if buf is None:
++                return {"effect": effect, "error": "effect_missing"}
++            self._one_shot_keys.append((effect, [buf, 0]))
++            return {"effect": effect, "action": "one_shot"}
++
+     def stop(self) -> None:
+         with self._lock:
+             self._playing = False
+@@ -3039,14 +3086,15 @@ class AudioEngineMVP:
+ 
+     def _mix_one_shots(self, frames: int) -> np.ndarray:
+         mix = np.zeros((frames, 2), dtype=np.float32)
+-        still: list[tuple[int, list]] = []
++        still: list[tuple[int | str, list]] = []
+         for key, layer in self._one_shot_keys:
+             buf, pos = layer
+             if pos >= len(buf):
+                 continue
+             chunk, new_pos = _read_segment(buf, pos, frames)
+             layer[1] = new_pos
+-            mix += chunk * SAMPLE_GAIN.get(key, 1.0)
++            gain = SAMPLE_GAIN.get(key, RING_EFFECT_GAIN.get(key, 1.0))
++            mix += chunk * gain
+             if new_pos < len(buf):
+                 still.append((key, layer))
+         self._one_shot_keys = still
+diff --git a/audio-engine/socket_server.py b/audio-engine/socket_server.py
+index 5796ff8..2290e2c 100644
+--- a/audio-engine/socket_server.py
++++ b/audio-engine/socket_server.py
+@@ -182,6 +182,11 @@ def _handle_command(msg: dict[str, Any]) -> dict[str, Any]:
+         return {"ok": False, "supported": False, "reason": "not_implemented", "code": 501}
+     if cmd == "trigger":
+         return {"ok": True, **engine.trigger(int(msg["key"]))}
++    if cmd == "ring_status":
++        return {"ok": True, **engine.ring_status()}
++    if cmd == "trigger_effect":
++        result = engine.trigger_effect(str(msg.get("effect") or ""))
++        return {"ok": "error" not in result, **result}
+     if cmd == "set_deck_eq":
+         result = engine.set_deck_eq(
+             str(msg.get("deck", "active")),
+diff --git a/edge-agent/main.py b/edge-agent/main.py
+index 87642b1..f9faf26 100644
+--- a/edge-agent/main.py
++++ b/edge-agent/main.py
+@@ -9,6 +9,8 @@ import hashlib
+ import json
+ import os
+ import re
++import socket
++import struct
+ import time
+ from contextlib import asynccontextmanager
+ from datetime import datetime, timezone
+@@ -17,6 +19,7 @@ from typing import Any, Optional
+ 
+ import httpx
+ from fastapi import Depends, FastAPI, Header, HTTPException
++from pydantic import BaseModel
+ 
+ from edge_agent.audio_client import AudioEngineClient, AudioEngineError, audio_client
+ from edge_agent.config import settings
+@@ -83,6 +86,13 @@ _ORCHESTRATION_TERMINAL_STATES = {
+   "cancelled",
+ }
+ _orchestration_runners: dict[str, asyncio.Task[None]] = {}
++RING_GATEWAY_SOCKET = os.environ.get(
++  "RING_GATEWAY_SOCKET", "/run/cypher/ring-gateway.sock"
++)
++
++
++class RingBankRequest(BaseModel):
++  bank: str
+ 
+ 
+ class OrchestrationFailure(RuntimeError):
+@@ -638,6 +648,45 @@ async def _forward(cmd: str, **payload: Any) -> dict[str, Any]:
+     raise HTTPException(status_code=503, detail=str(exc)) from exc
+ 
+ 
++def _recv_ring_exact(conn: socket.socket, size: int) -> bytes:
++  chunks: list[bytes] = []
++  remaining = size
++  while remaining:
++    chunk = conn.recv(remaining)
++    if not chunk:
++      raise ConnectionError("ring gateway closed the control socket")
++    chunks.append(chunk)
++    remaining -= len(chunk)
++  return b"".join(chunks)
++
++
++def _ring_command_sync(payload: dict[str, Any]) -> dict[str, Any]:
++  body = json.dumps(payload, separators=(",", ":")).encode("utf-8")
++  with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as conn:
++    conn.settimeout(1.0)
++    conn.connect(RING_GATEWAY_SOCKET)
++    conn.sendall(struct.pack(">I", len(body)) + body)
++    length = struct.unpack(">I", _recv_ring_exact(conn, 4))[0]
++    if length <= 0 or length > 65536:
++      raise ValueError("invalid ring gateway response length")
++    response = json.loads(_recv_ring_exact(conn, length).decode("utf-8"))
++  if not isinstance(response, dict):
++    raise ValueError("ring gateway response is not an object")
++  return response
++
++
++async def _ring_command(payload: dict[str, Any]) -> dict[str, Any]:
++  try:
++    response = await asyncio.to_thread(_ring_command_sync, payload)
++  except (OSError, TimeoutError, ConnectionError, ValueError, json.JSONDecodeError) as exc:
++    raise HTTPException(status_code=503, detail="ring_gateway_unavailable") from exc
++  if response.get("ok") is False:
++    error = str(response.get("error") or "ring_gateway_error")
++    status = 400 if error == "invalid_bank" else 503
++    raise HTTPException(status_code=status, detail=error)
++  return response
++
++
+ @asynccontextmanager
+ async def lifespan(app: FastAPI):
+   logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+@@ -1335,6 +1384,24 @@ async def trigger(req: TriggerRequest) -> dict[str, Any]:
+   return {"ok": True, "result": result}
+ 
+ 
++@app.get("/v1/ring/status", dependencies=[Depends(_optional_auth)])
++async def ring_status() -> dict[str, Any]:
++  """Return live Ring Gateway state without placing the App in the audio path."""
++  response = await _ring_command({"cmd": "status"})
++  response.pop("ok", None)
++  return response
++
++
++@app.put("/v1/ring/bank", dependencies=[Depends(_optional_auth)])
++async def set_ring_bank(req: RingBankRequest) -> dict[str, Any]:
++  """Persist the performance/dj bank in the Ring Gateway."""
++  if req.bank not in {"performance", "dj"}:
++    raise HTTPException(status_code=400, detail="invalid_bank")
++  response = await _ring_command({"cmd": "set_bank", "bank": req.bank})
++  response.pop("ok", None)
++  return response
++
++
+ @app.post("/internal/key_event")
+ async def internal_key_event(body: dict[str, Any]) -> dict[str, Any]:
+   """input-daemon 专用，仅本机调用，不走鉴权。"""

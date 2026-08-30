@@ -1,0 +1,3908 @@
+{
+  "profile_version": 1,
+  "profile_status": "deployed_heuristic",
+  "split": "validation",
+  "trial_count": 168,
+  "overall_accuracy": 0.25595238095238093,
+  "recall": {
+    "punch_forward": 0.1,
+    "flick_up": 1.0,
+    "swipe_side": 0.0,
+    "wrist_roll": 0.0
+  },
+  "unknown_rejection_rate": 0.15789473684210525,
+  "confusion_matrix": {
+    "flick_up": {
+      "flick_up": 34
+    },
+    "punch_forward": {
+      "flick_up": 4,
+      "swipe_side": 22,
+      "punch_forward": 3,
+      "unknown": 1
+    },
+    "wrist_roll": {
+      "flick_up": 28,
+      "swipe_side": 1,
+      "punch_forward": 1,
+      "wrist_roll": 0
+    },
+    "swipe_side": {
+      "punch_forward": 34,
+      "flick_up": 2,
+      "swipe_side": 0
+    },
+    "unknown": {
+      "unknown": 6,
+      "flick_up": 17,
+      "swipe_side": 3,
+      "punch_forward": 12
+    }
+  },
+  "details": [
+    {
+      "trial_id": "P01-FLICK-V01-flick_up-1787911732916",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 108,
+      "scores": {
+        "punch_forward": 202,
+        "flick_up": 352,
+        "swipe_side": 140,
+        "wrist_roll": -22
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4214407,
+        "firmware_accel_peak_y_umps2": 4969519,
+        "firmware_accel_peak_z_umps2": 10106979,
+        "firmware_gyro_peak_x_urads": 2464700,
+        "firmware_gyro_peak_y_urads": 1403716,
+        "firmware_gyro_peak_z_urads": 1713019,
+        "firmware_gyro_angle_x_internal": 266,
+        "firmware_linear_impact_umps2": 11764359,
+        "sample_count": 68
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V01-flick_up-1787911736075",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 126,
+      "scores": {
+        "punch_forward": 351,
+        "flick_up": 842,
+        "swipe_side": 425,
+        "wrist_roll": -50
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 7194404,
+        "firmware_accel_peak_y_umps2": 11905274,
+        "firmware_accel_peak_z_umps2": 24219974,
+        "firmware_gyro_peak_x_urads": 2620049,
+        "firmware_gyro_peak_y_urads": 1322667,
+        "firmware_gyro_peak_z_urads": 1828753,
+        "firmware_gyro_angle_x_internal": 844,
+        "firmware_linear_impact_umps2": 25331353,
+        "sample_count": 115
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V01-flick_up-1787911739175",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 132,
+      "scores": {
+        "punch_forward": 256,
+        "flick_up": 1019,
+        "swipe_side": 490,
+        "wrist_roll": -64
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 5652307,
+        "firmware_accel_peak_y_umps2": 12378445,
+        "firmware_accel_peak_z_umps2": 29184590,
+        "firmware_gyro_peak_x_urads": 2614038,
+        "firmware_gyro_peak_y_urads": 2365395,
+        "firmware_gyro_peak_z_urads": 1961083,
+        "firmware_gyro_angle_x_internal": 854,
+        "firmware_linear_impact_umps2": 32149191,
+        "sample_count": 112
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V01-flick_up-1787911742215",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 60,
+      "scores": {
+        "punch_forward": 152,
+        "flick_up": 667,
+        "swipe_side": 510,
+        "wrist_roll": -46
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3261937,
+        "firmware_accel_peak_y_umps2": 12334314,
+        "firmware_accel_peak_z_umps2": 19907499,
+        "firmware_gyro_peak_x_urads": 2607801,
+        "firmware_gyro_peak_y_urads": 1104716,
+        "firmware_gyro_peak_z_urads": 1301052,
+        "firmware_gyro_angle_x_internal": 742,
+        "firmware_linear_impact_umps2": 23098978,
+        "sample_count": 110
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V01-flick_up-1787911749070",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 104,
+      "scores": {
+        "punch_forward": 159,
+        "flick_up": 1017,
+        "swipe_side": 600,
+        "wrist_roll": -66
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3993758,
+        "firmware_accel_peak_y_umps2": 14956367,
+        "firmware_accel_peak_z_umps2": 29559695,
+        "firmware_gyro_peak_x_urads": 2560612,
+        "firmware_gyro_peak_y_urads": 1496541,
+        "firmware_gyro_peak_z_urads": 1026662,
+        "firmware_gyro_angle_x_internal": 825,
+        "firmware_linear_impact_umps2": 33177836,
+        "sample_count": 109
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V01-flick_up-1787911751393",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 143,
+      "scores": {
+        "punch_forward": 250,
+        "flick_up": 912,
+        "swipe_side": 400,
+        "wrist_roll": -56
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 5093329,
+        "firmware_accel_peak_y_umps2": 10320274,
+        "firmware_accel_peak_z_umps2": 26259757,
+        "firmware_gyro_peak_x_urads": 2506074,
+        "firmware_gyro_peak_y_urads": 1153687,
+        "firmware_gyro_peak_z_urads": 562207,
+        "firmware_gyro_angle_x_internal": 736,
+        "firmware_linear_impact_umps2": 28368499,
+        "sample_count": 124
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V01-flick_up-1787911755401",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 82,
+      "scores": {
+        "punch_forward": 105,
+        "flick_up": 702,
+        "swipe_side": 475,
+        "wrist_roll": -46
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 2541148,
+        "firmware_accel_peak_y_umps2": 11944500,
+        "firmware_accel_peak_z_umps2": 20531447,
+        "firmware_gyro_peak_x_urads": 2442137,
+        "firmware_gyro_peak_y_urads": 1176285,
+        "firmware_gyro_peak_z_urads": 464903,
+        "firmware_gyro_angle_x_internal": 766,
+        "firmware_linear_impact_umps2": 23356669,
+        "sample_count": 148
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V01-flick_up-1787911757884",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 105,
+      "scores": {
+        "punch_forward": 207,
+        "flick_up": 700,
+        "swipe_side": 410,
+        "wrist_roll": -44
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4789323,
+        "firmware_accel_peak_y_umps2": 10337435,
+        "firmware_accel_peak_z_umps2": 20764355,
+        "firmware_gyro_peak_x_urads": 2551545,
+        "firmware_gyro_peak_y_urads": 743980,
+        "firmware_gyro_peak_z_urads": 389687,
+        "firmware_gyro_angle_x_internal": 662,
+        "firmware_linear_impact_umps2": 22214923,
+        "sample_count": 120
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V01-flick_up-1787911760785",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 140,
+      "scores": {
+        "punch_forward": 204,
+        "flick_up": 912,
+        "swipe_side": 410,
+        "wrist_roll": -56
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4416670,
+        "firmware_accel_peak_y_umps2": 10054268,
+        "firmware_accel_peak_z_umps2": 26991578,
+        "firmware_gyro_peak_x_urads": 2589220,
+        "firmware_gyro_peak_y_urads": 1354433,
+        "firmware_gyro_peak_z_urads": 710192,
+        "firmware_gyro_angle_x_internal": 715,
+        "firmware_linear_impact_umps2": 28820596,
+        "sample_count": 125
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V01-flick_up-1787911763732",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 118,
+      "scores": {
+        "punch_forward": 204,
+        "flick_up": 1017,
+        "swipe_side": 545,
+        "wrist_roll": -64
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4471833,
+        "firmware_accel_peak_y_umps2": 13279431,
+        "firmware_accel_peak_z_umps2": 29723956,
+        "firmware_gyro_peak_x_urads": 2649043,
+        "firmware_gyro_peak_y_urads": 1167819,
+        "firmware_gyro_peak_z_urads": 650770,
+        "firmware_gyro_angle_x_internal": 909,
+        "firmware_linear_impact_umps2": 32861134,
+        "sample_count": 141
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V01-flick_up-1787911766554",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 105,
+      "scores": {
+        "punch_forward": 158,
+        "flick_up": 947,
+        "swipe_side": 555,
+        "wrist_roll": -60
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3803754,
+        "firmware_accel_peak_y_umps2": 13370142,
+        "firmware_accel_peak_z_umps2": 27752819,
+        "firmware_gyro_peak_x_urads": 2567399,
+        "firmware_gyro_peak_y_urads": 1550756,
+        "firmware_gyro_peak_z_urads": 610699,
+        "firmware_gyro_angle_x_internal": 848,
+        "firmware_linear_impact_umps2": 30971084,
+        "sample_count": 133
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V01-flick_up-1787911769355",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 94,
+      "scores": {
+        "punch_forward": 154,
+        "flick_up": 667,
+        "swipe_side": 420,
+        "wrist_roll": -44
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3476457,
+        "firmware_accel_peak_y_umps2": 10141303,
+        "firmware_accel_peak_z_umps2": 19945499,
+        "firmware_gyro_peak_x_urads": 2620058,
+        "firmware_gyro_peak_y_urads": 1264056,
+        "firmware_gyro_peak_z_urads": 611376,
+        "firmware_gyro_angle_x_internal": 815,
+        "firmware_linear_impact_umps2": 22116710,
+        "sample_count": 133
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V01-flick_up-1787911774006",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 115,
+      "scores": {
+        "punch_forward": 151,
+        "flick_up": 1017,
+        "swipe_side": 555,
+        "wrist_roll": -64
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3143031,
+        "firmware_accel_peak_y_umps2": 13378722,
+        "firmware_accel_peak_z_umps2": 29429756,
+        "firmware_gyro_peak_x_urads": 2584416,
+        "firmware_gyro_peak_y_urads": 1355654,
+        "firmware_gyro_peak_z_urads": 545213,
+        "firmware_gyro_angle_x_internal": 796,
+        "firmware_linear_impact_umps2": 32340197,
+        "sample_count": 175
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V01-flick_up-1787911777383",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 129,
+      "scores": {
+        "punch_forward": 155,
+        "flick_up": 947,
+        "swipe_side": 465,
+        "wrist_roll": -58
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3510781,
+        "firmware_accel_peak_y_umps2": 11213905,
+        "firmware_accel_peak_z_umps2": 27337262,
+        "firmware_gyro_peak_x_urads": 2629668,
+        "firmware_gyro_peak_y_urads": 1186947,
+        "firmware_gyro_peak_z_urads": 745933,
+        "firmware_gyro_angle_x_internal": 866,
+        "firmware_linear_impact_umps2": 29591623,
+        "sample_count": 137
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V02-flick_up-1787911857342",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 165,
+      "scores": {
+        "punch_forward": 203,
+        "flick_up": 912,
+        "swipe_side": 320,
+        "wrist_roll": -54
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4336991,
+        "firmware_accel_peak_y_umps2": 8705854,
+        "firmware_accel_peak_z_umps2": 26408082,
+        "firmware_gyro_peak_x_urads": 2587585,
+        "firmware_gyro_peak_y_urads": 1177329,
+        "firmware_gyro_peak_z_urads": 1551307,
+        "firmware_gyro_angle_x_internal": 733,
+        "firmware_linear_impact_umps2": 27444041,
+        "sample_count": 117
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V02-flick_up-1787911860782",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 114,
+      "scores": {
+        "punch_forward": 155,
+        "flick_up": 842,
+        "swipe_side": 465,
+        "wrist_roll": -52
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3581878,
+        "firmware_accel_peak_y_umps2": 11010416,
+        "firmware_accel_peak_z_umps2": 24542367,
+        "firmware_gyro_peak_x_urads": 2780087,
+        "firmware_gyro_peak_y_urads": 1375034,
+        "firmware_gyro_peak_z_urads": 639444,
+        "firmware_gyro_angle_x_internal": 952,
+        "firmware_linear_impact_umps2": 26647087,
+        "sample_count": 122
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V02-flick_up-1787911891929",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 154,
+      "scores": {
+        "punch_forward": 154,
+        "flick_up": 947,
+        "swipe_side": 375,
+        "wrist_roll": -56
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3464199,
+        "firmware_accel_peak_y_umps2": 9014763,
+        "firmware_accel_peak_z_umps2": 27464748,
+        "firmware_gyro_peak_x_urads": 2597300,
+        "firmware_gyro_peak_y_urads": 1969300,
+        "firmware_gyro_peak_z_urads": 1421598,
+        "firmware_gyro_angle_x_internal": 958,
+        "firmware_linear_impact_umps2": 28983721,
+        "sample_count": 135
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V02-flick_up-1787911895216",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 98,
+      "scores": {
+        "punch_forward": 203,
+        "flick_up": 667,
+        "swipe_side": 410,
+        "wrist_roll": -44
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4398283,
+        "firmware_accel_peak_y_umps2": 10641441,
+        "firmware_accel_peak_z_umps2": 19364456,
+        "firmware_gyro_peak_x_urads": 2733449,
+        "firmware_gyro_peak_y_urads": 1575421,
+        "firmware_gyro_peak_z_urads": 1580758,
+        "firmware_gyro_angle_x_internal": 917,
+        "firmware_linear_impact_umps2": 22301250,
+        "sample_count": 120
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V02-flick_up-1787911898194",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 125,
+      "scores": {
+        "punch_forward": 250,
+        "flick_up": 877,
+        "swipe_side": 445,
+        "wrist_roll": -46
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 5093328,
+        "firmware_accel_peak_y_umps2": 11101128,
+        "firmware_accel_peak_z_umps2": 25219026,
+        "firmware_gyro_peak_x_urads": 2748320,
+        "firmware_gyro_peak_y_urads": 1325463,
+        "firmware_gyro_peak_z_urads": 808537,
+        "firmware_gyro_angle_x_internal": 1078,
+        "firmware_linear_impact_umps2": 27683370,
+        "sample_count": 140
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V02-flick_up-1787911900799",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 109,
+      "scores": {
+        "punch_forward": 259,
+        "flick_up": 1019,
+        "swipe_side": 580,
+        "wrist_roll": -64
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 5995540,
+        "firmware_accel_peak_y_umps2": 14504036,
+        "firmware_accel_peak_z_umps2": 29384401,
+        "firmware_gyro_peak_x_urads": 2506600,
+        "firmware_gyro_peak_y_urads": 2082570,
+        "firmware_gyro_peak_z_urads": 1303147,
+        "firmware_gyro_angle_x_internal": 830,
+        "firmware_linear_impact_umps2": 32845484,
+        "sample_count": 126
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V02-flick_up-1787911903231",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 153,
+      "scores": {
+        "punch_forward": 300,
+        "flick_up": 982,
+        "swipe_side": 390,
+        "wrist_roll": -60
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 6002895,
+        "firmware_accel_peak_y_umps2": 10952802,
+        "firmware_accel_peak_z_umps2": 28552061,
+        "firmware_gyro_peak_x_urads": 2538771,
+        "firmware_gyro_peak_y_urads": 1544098,
+        "firmware_gyro_peak_z_urads": 1229226,
+        "firmware_gyro_angle_x_internal": 899,
+        "firmware_linear_impact_umps2": 30115004,
+        "sample_count": 122
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V02-flick_up-1787911905684",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 162,
+      "scores": {
+        "punch_forward": 305,
+        "flick_up": 842,
+        "swipe_side": 255,
+        "wrist_roll": -50
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 6521422,
+        "firmware_accel_peak_y_umps2": 7969130,
+        "firmware_accel_peak_z_umps2": 24282491,
+        "firmware_gyro_peak_x_urads": 2659209,
+        "firmware_gyro_peak_y_urads": 1705392,
+        "firmware_gyro_peak_z_urads": 1129625,
+        "firmware_gyro_angle_x_internal": 862,
+        "firmware_linear_impact_umps2": 25523932,
+        "sample_count": 122
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V02-flick_up-1787911908944",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 154,
+      "scores": {
+        "punch_forward": 255,
+        "flick_up": 1017,
+        "swipe_side": 400,
+        "wrist_roll": -58
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 5588564,
+        "firmware_accel_peak_y_umps2": 10464922,
+        "firmware_accel_peak_z_umps2": 29031361,
+        "firmware_gyro_peak_x_urads": 2557854,
+        "firmware_gyro_peak_y_urads": 1636774,
+        "firmware_gyro_peak_z_urads": 1378064,
+        "firmware_gyro_angle_x_internal": 960,
+        "firmware_linear_impact_umps2": 29809883,
+        "sample_count": 142
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V02-flick_up-1787911911820",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 50,
+      "scores": {
+        "punch_forward": 506,
+        "flick_up": 632,
+        "swipe_side": 350,
+        "wrist_roll": -40
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 10686797,
+        "firmware_accel_peak_y_umps2": 10663507,
+        "firmware_accel_peak_z_umps2": 18456115,
+        "firmware_gyro_peak_x_urads": 2481080,
+        "firmware_gyro_peak_y_urads": 1892348,
+        "firmware_gyro_peak_z_urads": 1198913,
+        "firmware_gyro_angle_x_internal": 660,
+        "firmware_linear_impact_umps2": 20453954,
+        "sample_count": 122
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V03-flick_up-1787911936526",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 104,
+      "scores": {
+        "punch_forward": 600,
+        "flick_up": 1015,
+        "swipe_side": 195,
+        "wrist_roll": -60
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 12048694,
+        "firmware_accel_peak_y_umps2": 7652865,
+        "firmware_accel_peak_z_umps2": 29898024,
+        "firmware_gyro_peak_x_urads": 2599823,
+        "firmware_gyro_peak_y_urads": 884696,
+        "firmware_gyro_peak_z_urads": 655538,
+        "firmware_gyro_angle_x_internal": 854,
+        "firmware_linear_impact_umps2": 30861228,
+        "sample_count": 116
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V03-flick_up-1787911938931",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 174,
+      "scores": {
+        "punch_forward": 208,
+        "flick_up": 1019,
+        "swipe_side": 320,
+        "wrist_roll": -52
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4811387,
+        "firmware_accel_peak_y_umps2": 8537914,
+        "firmware_accel_peak_z_umps2": 29202977,
+        "firmware_gyro_peak_x_urads": 2894892,
+        "firmware_gyro_peak_y_urads": 2800138,
+        "firmware_gyro_peak_z_urads": 1812485,
+        "firmware_gyro_angle_x_internal": 1020,
+        "firmware_linear_impact_umps2": 30091854,
+        "sample_count": 119
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V03-flick_up-1787911942162",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 178,
+      "scores": {
+        "punch_forward": 206,
+        "flick_up": 914,
+        "swipe_side": 275,
+        "wrist_roll": -54
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4612802,
+        "firmware_accel_peak_y_umps2": 7439570,
+        "firmware_accel_peak_z_umps2": 26490213,
+        "firmware_gyro_peak_x_urads": 2508356,
+        "firmware_gyro_peak_y_urads": 2223085,
+        "firmware_gyro_peak_z_urads": 962187,
+        "firmware_gyro_angle_x_internal": 758,
+        "firmware_linear_impact_umps2": 27194459,
+        "sample_count": 106
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V03-flick_up-1787911944329",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 145,
+      "scores": {
+        "punch_forward": 405,
+        "flick_up": 947,
+        "swipe_side": 370,
+        "wrist_roll": -58
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 8520753,
+        "firmware_accel_peak_y_umps2": 10695377,
+        "firmware_accel_peak_z_umps2": 27632688,
+        "firmware_gyro_peak_x_urads": 2714408,
+        "firmware_gyro_peak_y_urads": 1901320,
+        "firmware_gyro_peak_z_urads": 1289360,
+        "firmware_gyro_angle_x_internal": 900,
+        "firmware_linear_impact_umps2": 29060219,
+        "sample_count": 108
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V03-flick_up-1787911947005",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 45,
+      "scores": {
+        "punch_forward": 751,
+        "flick_up": 914,
+        "swipe_side": 345,
+        "wrist_roll": -56
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 15157403,
+        "firmware_accel_peak_y_umps2": 11009189,
+        "firmware_accel_peak_z_umps2": 26509826,
+        "firmware_gyro_peak_x_urads": 2566589,
+        "firmware_gyro_peak_y_urads": 2412782,
+        "firmware_gyro_peak_z_urads": 1695725,
+        "firmware_gyro_angle_x_internal": 901,
+        "firmware_linear_impact_umps2": 28236485,
+        "sample_count": 118
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V03-flick_up-1787911949316",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 168,
+      "scores": {
+        "punch_forward": 300,
+        "flick_up": 1019,
+        "swipe_side": 345,
+        "wrist_roll": -62
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 6015155,
+        "firmware_accel_peak_y_umps2": 9080958,
+        "firmware_accel_peak_z_umps2": 29359884,
+        "firmware_gyro_peak_x_urads": 2734821,
+        "firmware_gyro_peak_y_urads": 2103624,
+        "firmware_gyro_peak_z_urads": 1575766,
+        "firmware_gyro_angle_x_internal": 871,
+        "firmware_linear_impact_umps2": 31154385,
+        "sample_count": 115
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V03-flick_up-1787911953109",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 178,
+      "scores": {
+        "punch_forward": 304,
+        "flick_up": 1017,
+        "swipe_side": 210,
+        "wrist_roll": -52
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 6469938,
+        "firmware_accel_peak_y_umps2": 6749426,
+        "firmware_accel_peak_z_umps2": 29395433,
+        "firmware_gyro_peak_x_urads": 2736323,
+        "firmware_gyro_peak_y_urads": 1915859,
+        "firmware_gyro_peak_z_urads": 1296821,
+        "firmware_gyro_angle_x_internal": 1041,
+        "firmware_linear_impact_umps2": 30311040,
+        "sample_count": 144
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V03-flick_up-1787911955521",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 164,
+      "scores": {
+        "punch_forward": 359,
+        "flick_up": 1017,
+        "swipe_side": 245,
+        "wrist_roll": -50
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 7977710,
+        "firmware_accel_peak_y_umps2": 7531508,
+        "firmware_accel_peak_z_umps2": 29152719,
+        "firmware_gyro_peak_x_urads": 2632017,
+        "firmware_gyro_peak_y_urads": 1591563,
+        "firmware_gyro_peak_z_urads": 1573403,
+        "firmware_gyro_angle_x_internal": 1030,
+        "firmware_linear_impact_umps2": 29514743,
+        "sample_count": 130
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V03-flick_up-1787911959078",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 188,
+      "scores": {
+        "punch_forward": 258,
+        "flick_up": 1019,
+        "swipe_side": 265,
+        "wrist_roll": -62
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 5830053,
+        "firmware_accel_peak_y_umps2": 7898031,
+        "firmware_accel_peak_z_umps2": 29633245,
+        "firmware_gyro_peak_x_urads": 2503373,
+        "firmware_gyro_peak_y_urads": 2089971,
+        "firmware_gyro_peak_z_urads": 1244409,
+        "firmware_gyro_angle_x_internal": 824,
+        "firmware_linear_impact_umps2": 31049805,
+        "sample_count": 109
+      }
+    },
+    {
+      "trial_id": "P01-FLICK-V03-flick_up-1787911962925",
+      "expected": "flick_up",
+      "predicted": "flick_up",
+      "confidence_q8": 53,
+      "scores": {
+        "punch_forward": 804,
+        "flick_up": 1017,
+        "swipe_side": 470,
+        "wrist_roll": -60
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 16443300,
+        "firmware_accel_peak_y_umps2": 14214740,
+        "firmware_accel_peak_z_umps2": 29155170,
+        "firmware_gyro_peak_x_urads": 2544853,
+        "firmware_gyro_peak_y_urads": 1822473,
+        "firmware_gyro_peak_z_urads": 1141711,
+        "firmware_gyro_angle_x_internal": 852,
+        "firmware_linear_impact_umps2": 30922430,
+        "sample_count": 112
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V01-punch_forward-1787911362071",
+      "expected": "punch_forward",
+      "predicted": "flick_up",
+      "confidence_q8": 162,
+      "scores": {
+        "punch_forward": 50,
+        "flick_up": 595,
+        "swipe_side": 215,
+        "wrist_roll": -36
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 1086086,
+        "firmware_accel_peak_y_umps2": 5312753,
+        "firmware_accel_peak_z_umps2": 17254800,
+        "firmware_gyro_peak_x_urads": 180932,
+        "firmware_gyro_peak_y_urads": 664499,
+        "firmware_gyro_peak_z_urads": 145144,
+        "firmware_gyro_angle_x_internal": 0,
+        "firmware_linear_impact_umps2": 18079353,
+        "sample_count": 32
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V01-punch_forward-1787911364473",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 19,
+      "scores": {
+        "punch_forward": 351,
+        "flick_up": 177,
+        "swipe_side": 380,
+        "wrist_roll": -22
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 7136790,
+        "firmware_accel_peak_y_umps2": 10990803,
+        "firmware_accel_peak_z_umps2": 5503982,
+        "firmware_gyro_peak_x_urads": 895239,
+        "firmware_gyro_peak_y_urads": 1678378,
+        "firmware_gyro_peak_z_urads": 562111,
+        "firmware_gyro_angle_x_internal": 81,
+        "firmware_linear_impact_umps2": 11769263,
+        "sample_count": 114
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V01-punch_forward-1787911366737",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 149,
+      "scores": {
+        "punch_forward": 259,
+        "flick_up": 177,
+        "swipe_side": 625,
+        "wrist_roll": -30
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 5926894,
+        "firmware_accel_peak_y_umps2": 15748254,
+        "firmware_accel_peak_z_umps2": 5299268,
+        "firmware_gyro_peak_x_urads": 1178030,
+        "firmware_gyro_peak_y_urads": 1673116,
+        "firmware_gyro_peak_z_urads": 1054716,
+        "firmware_gyro_angle_x_internal": 127,
+        "firmware_linear_impact_umps2": 15915936,
+        "sample_count": 113
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V01-punch_forward-1787911369156",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 148,
+      "scores": {
+        "punch_forward": 102,
+        "flick_up": 142,
+        "swipe_side": 340,
+        "wrist_roll": -16
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 2297207,
+        "firmware_accel_peak_y_umps2": 8057388,
+        "firmware_accel_peak_z_umps2": 4008468,
+        "firmware_gyro_peak_x_urads": 1687408,
+        "firmware_gyro_peak_y_urads": 1351737,
+        "firmware_gyro_peak_z_urads": 779828,
+        "firmware_gyro_angle_x_internal": 167,
+        "firmware_linear_impact_umps2": 8134248,
+        "sample_count": 125
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V01-punch_forward-1787911372153",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 149,
+      "scores": {
+        "punch_forward": 258,
+        "flick_up": 315,
+        "swipe_side": 760,
+        "wrist_roll": -38
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 5858247,
+        "firmware_accel_peak_y_umps2": 18606892,
+        "firmware_accel_peak_z_umps2": 9127539,
+        "firmware_gyro_peak_x_urads": 1253257,
+        "firmware_gyro_peak_y_urads": 923388,
+        "firmware_gyro_peak_z_urads": 859408,
+        "firmware_gyro_angle_x_internal": 180,
+        "firmware_linear_impact_umps2": 19476235,
+        "sample_count": 105
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V01-punch_forward-1787911374132",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 146,
+      "scores": {
+        "punch_forward": 208,
+        "flick_up": 212,
+        "swipe_side": 500,
+        "wrist_roll": -28
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4884937,
+        "firmware_accel_peak_y_umps2": 12825872,
+        "firmware_accel_peak_z_umps2": 6149995,
+        "firmware_gyro_peak_x_urads": 1537390,
+        "firmware_gyro_peak_y_urads": 1567625,
+        "firmware_gyro_peak_z_urads": 1151872,
+        "firmware_gyro_angle_x_internal": 153,
+        "firmware_linear_impact_umps2": 14090117,
+        "sample_count": 102
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V01-punch_forward-1787911376104",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 82,
+      "scores": {
+        "punch_forward": 202,
+        "flick_up": 247,
+        "swipe_side": 365,
+        "wrist_roll": -20
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4245053,
+        "firmware_accel_peak_y_umps2": 9208444,
+        "firmware_accel_peak_z_umps2": 7363568,
+        "firmware_gyro_peak_x_urads": 1152439,
+        "firmware_gyro_peak_y_urads": 1117139,
+        "firmware_gyro_peak_z_urads": 876921,
+        "firmware_gyro_angle_x_internal": 69,
+        "firmware_linear_impact_umps2": 10600233,
+        "sample_count": 87
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V01-punch_forward-1787911378562",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 18,
+      "scores": {
+        "punch_forward": 104,
+        "flick_up": 315,
+        "swipe_side": 340,
+        "wrist_roll": -22
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 2483533,
+        "firmware_accel_peak_y_umps2": 8840695,
+        "firmware_accel_peak_z_umps2": 9432771,
+        "firmware_gyro_peak_x_urads": 967927,
+        "firmware_gyro_peak_y_urads": 696114,
+        "firmware_gyro_peak_z_urads": 421063,
+        "firmware_gyro_angle_x_internal": 113,
+        "firmware_linear_impact_umps2": 11180009,
+        "sample_count": 114
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V01-punch_forward-1787911381812",
+      "expected": "punch_forward",
+      "predicted": "punch_forward",
+      "confidence_q8": 26,
+      "scores": {
+        "punch_forward": 451,
+        "flick_up": 177,
+        "swipe_side": 405,
+        "wrist_roll": -24
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 9181475,
+        "firmware_accel_peak_y_umps2": 11118289,
+        "firmware_accel_peak_z_umps2": 5492949,
+        "firmware_gyro_peak_x_urads": 845842,
+        "firmware_gyro_peak_y_urads": 1016549,
+        "firmware_gyro_peak_z_urads": 484441,
+        "firmware_gyro_angle_x_internal": 107,
+        "firmware_linear_impact_umps2": 12740283,
+        "sample_count": 110
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V01-punch_forward-1787911384283",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 192,
+      "scores": {
+        "punch_forward": 59,
+        "flick_up": 107,
+        "swipe_side": 440,
+        "wrist_roll": -20
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 1993201,
+        "firmware_accel_peak_y_umps2": 10732152,
+        "firmware_accel_peak_z_umps2": 3626009,
+        "firmware_gyro_peak_x_urads": 944373,
+        "firmware_gyro_peak_y_urads": 1214482,
+        "firmware_gyro_peak_z_urads": 280265,
+        "firmware_gyro_angle_x_internal": 67,
+        "firmware_linear_impact_umps2": 10747030,
+        "sample_count": 110
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V02-punch_forward-1787911448903",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 75,
+      "scores": {
+        "punch_forward": 205,
+        "flick_up": 352,
+        "swipe_side": 500,
+        "wrist_roll": -26
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4520866,
+        "firmware_accel_peak_y_umps2": 12485090,
+        "firmware_accel_peak_z_umps2": 10185432,
+        "firmware_gyro_peak_x_urads": 1409093,
+        "firmware_gyro_peak_y_urads": 1360521,
+        "firmware_gyro_peak_z_urads": 569486,
+        "firmware_gyro_angle_x_internal": 144,
+        "firmware_linear_impact_umps2": 13316835,
+        "sample_count": 101
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V02-punch_forward-1787911451311",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 57,
+      "scores": {
+        "punch_forward": 209,
+        "flick_up": 352,
+        "swipe_side": 455,
+        "wrist_roll": -24
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4998939,
+        "firmware_accel_peak_y_umps2": 11874626,
+        "firmware_accel_peak_z_umps2": 10209948,
+        "firmware_gyro_peak_x_urads": 1196490,
+        "firmware_gyro_peak_y_urads": 1521809,
+        "firmware_gyro_peak_z_urads": 877705,
+        "firmware_gyro_angle_x_internal": 87,
+        "firmware_linear_impact_umps2": 12259304,
+        "sample_count": 122
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V02-punch_forward-1787911454061",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 71,
+      "scores": {
+        "punch_forward": 150,
+        "flick_up": 595,
+        "swipe_side": 825,
+        "wrist_roll": -38
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3002060,
+        "firmware_accel_peak_y_umps2": 19073933,
+        "firmware_accel_peak_z_umps2": 17696100,
+        "firmware_gyro_peak_x_urads": 910469,
+        "firmware_gyro_peak_y_urads": 631272,
+        "firmware_gyro_peak_z_urads": 577334,
+        "firmware_gyro_angle_x_internal": 100,
+        "firmware_linear_impact_umps2": 19278102,
+        "sample_count": 138
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V02-punch_forward-1787911457790",
+      "expected": "punch_forward",
+      "predicted": "flick_up",
+      "confidence_q8": 12,
+      "scores": {
+        "punch_forward": 301,
+        "flick_up": 317,
+        "swipe_side": 210,
+        "wrist_roll": -22
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 6148769,
+        "firmware_accel_peak_y_umps2": 6787427,
+        "firmware_accel_peak_z_umps2": 9449933,
+        "firmware_gyro_peak_x_urads": 1060493,
+        "firmware_gyro_peak_y_urads": 1017896,
+        "firmware_gyro_peak_z_urads": 590258,
+        "firmware_gyro_angle_x_internal": 103,
+        "firmware_linear_impact_umps2": 11632518,
+        "sample_count": 138
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V02-punch_forward-1787911460126",
+      "expected": "punch_forward",
+      "predicted": "punch_forward",
+      "confidence_q8": 122,
+      "scores": {
+        "punch_forward": 500,
+        "flick_up": 140,
+        "swipe_side": 260,
+        "wrist_roll": -26
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 10094720,
+        "firmware_accel_peak_y_umps2": 8293973,
+        "firmware_accel_peak_z_umps2": 4907003,
+        "firmware_gyro_peak_x_urads": 725504,
+        "firmware_gyro_peak_y_urads": 524357,
+        "firmware_gyro_peak_z_urads": 447532,
+        "firmware_gyro_angle_x_internal": 105,
+        "firmware_linear_impact_umps2": 13956075,
+        "sample_count": 116
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V02-punch_forward-1787911463236",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 174,
+      "scores": {
+        "punch_forward": 200,
+        "flick_up": 177,
+        "swipe_side": 635,
+        "wrist_roll": -30
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4075889,
+        "firmware_accel_peak_y_umps2": 15061789,
+        "firmware_accel_peak_z_umps2": 5311526,
+        "firmware_gyro_peak_x_urads": 1356186,
+        "firmware_gyro_peak_y_urads": 1044481,
+        "firmware_gyro_peak_z_urads": 418839,
+        "firmware_gyro_angle_x_internal": 101,
+        "firmware_linear_impact_umps2": 15970921,
+        "sample_count": 101
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V02-punch_forward-1787911465484",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 91,
+      "scores": {
+        "punch_forward": 359,
+        "flick_up": 214,
+        "swipe_side": 560,
+        "wrist_roll": -30
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 7960549,
+        "firmware_accel_peak_y_umps2": 14273579,
+        "firmware_accel_peak_z_umps2": 6308127,
+        "firmware_gyro_peak_x_urads": 1329675,
+        "firmware_gyro_peak_y_urads": 2241914,
+        "firmware_gyro_peak_z_urads": 827480,
+        "firmware_gyro_angle_x_internal": 183,
+        "firmware_linear_impact_umps2": 15530258,
+        "sample_count": 114
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V02-punch_forward-1787911467819",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 30,
+      "scores": {
+        "punch_forward": 304,
+        "flick_up": 177,
+        "swipe_side": 345,
+        "wrist_roll": -22
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 6441743,
+        "firmware_accel_peak_y_umps2": 9817682,
+        "firmware_accel_peak_z_umps2": 5524821,
+        "firmware_gyro_peak_x_urads": 878858,
+        "firmware_gyro_peak_y_urads": 1696104,
+        "firmware_gyro_peak_z_urads": 1531485,
+        "firmware_gyro_angle_x_internal": 80,
+        "firmware_linear_impact_umps2": 11452366,
+        "sample_count": 117
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V02-punch_forward-1787911471684",
+      "expected": "punch_forward",
+      "predicted": "unknown",
+      "confidence_q8": 0,
+      "scores": {
+        "punch_forward": 155,
+        "flick_up": 422,
+        "swipe_side": 420,
+        "wrist_roll": -30
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3515683,
+        "firmware_accel_peak_y_umps2": 10929511,
+        "firmware_accel_peak_z_umps2": 12905551,
+        "firmware_gyro_peak_x_urads": 1393328,
+        "firmware_gyro_peak_y_urads": 1714205,
+        "firmware_gyro_peak_z_urads": 834886,
+        "firmware_gyro_angle_x_internal": 93,
+        "firmware_linear_impact_umps2": 15084171,
+        "sample_count": 104
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V02-punch_forward-1787911474121",
+      "expected": "punch_forward",
+      "predicted": "flick_up",
+      "confidence_q8": 33,
+      "scores": {
+        "punch_forward": 207,
+        "flick_up": 317,
+        "swipe_side": 275,
+        "wrist_roll": -24
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4735386,
+        "firmware_accel_peak_y_umps2": 7579314,
+        "firmware_accel_peak_z_umps2": 9301607,
+        "firmware_gyro_peak_x_urads": 553084,
+        "firmware_gyro_peak_y_urads": 1209536,
+        "firmware_gyro_peak_z_urads": 872128,
+        "firmware_gyro_angle_x_internal": 61,
+        "firmware_linear_impact_umps2": 12148448,
+        "sample_count": 112
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V03-punch_forward-1787911501289",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 10,
+      "scores": {
+        "punch_forward": 158,
+        "flick_up": 317,
+        "swipe_side": 330,
+        "wrist_roll": -24
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3889563,
+        "firmware_accel_peak_y_umps2": 8091712,
+        "firmware_accel_peak_z_umps2": 9729423,
+        "firmware_gyro_peak_x_urads": 970949,
+        "firmware_gyro_peak_y_urads": 1574797,
+        "firmware_gyro_peak_z_urads": 1133336,
+        "firmware_gyro_angle_x_internal": 95,
+        "firmware_linear_impact_umps2": 12667932,
+        "sample_count": 111
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V03-punch_forward-1787911503999",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 89,
+      "scores": {
+        "punch_forward": 208,
+        "flick_up": 177,
+        "swipe_side": 320,
+        "wrist_roll": -20
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4818742,
+        "firmware_accel_peak_y_umps2": 8235134,
+        "firmware_accel_peak_z_umps2": 5839861,
+        "firmware_gyro_peak_x_urads": 1592609,
+        "firmware_gyro_peak_y_urads": 1031861,
+        "firmware_gyro_peak_z_urads": 844938,
+        "firmware_gyro_angle_x_internal": 118,
+        "firmware_linear_impact_umps2": 10120249,
+        "sample_count": 105
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V03-punch_forward-1787911506994",
+      "expected": "punch_forward",
+      "predicted": "flick_up",
+      "confidence_q8": 102,
+      "scores": {
+        "punch_forward": 104,
+        "flick_up": 945,
+        "swipe_side": 565,
+        "wrist_roll": -54
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 2434501,
+        "firmware_accel_peak_y_umps2": 13588339,
+        "firmware_accel_peak_z_umps2": 27161969,
+        "firmware_gyro_peak_x_urads": 900410,
+        "firmware_gyro_peak_y_urads": 750380,
+        "firmware_gyro_peak_z_urads": 947705,
+        "firmware_gyro_angle_x_internal": 101,
+        "firmware_linear_impact_umps2": 27621071,
+        "sample_count": 116
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V03-punch_forward-1787911509525",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 82,
+      "scores": {
+        "punch_forward": 209,
+        "flick_up": 247,
+        "swipe_side": 365,
+        "wrist_roll": -26
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4976874,
+        "firmware_accel_peak_y_umps2": 9908394,
+        "firmware_accel_peak_z_umps2": 7199306,
+        "firmware_gyro_peak_x_urads": 1456370,
+        "firmware_gyro_peak_y_urads": 1687609,
+        "firmware_gyro_peak_z_urads": 606888,
+        "firmware_gyro_angle_x_internal": 134,
+        "firmware_linear_impact_umps2": 13220270,
+        "sample_count": 115
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V03-punch_forward-1787911512241",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 112,
+      "scores": {
+        "punch_forward": 152,
+        "flick_up": 210,
+        "swipe_side": 375,
+        "wrist_roll": -18
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3285228,
+        "firmware_accel_peak_y_umps2": 9598259,
+        "firmware_accel_peak_z_umps2": 6610907,
+        "firmware_gyro_peak_x_urads": 1144559,
+        "firmware_gyro_peak_y_urads": 945471,
+        "firmware_gyro_peak_z_urads": 1030771,
+        "firmware_gyro_angle_x_internal": 160,
+        "firmware_linear_impact_umps2": 9839752,
+        "sample_count": 113
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V03-punch_forward-1787911515303",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 157,
+      "scores": {
+        "punch_forward": 158,
+        "flick_up": 212,
+        "swipe_side": 555,
+        "wrist_roll": -26
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3869950,
+        "firmware_accel_peak_y_umps2": 13631243,
+        "firmware_accel_peak_z_umps2": 6277482,
+        "firmware_gyro_peak_x_urads": 1390149,
+        "firmware_gyro_peak_y_urads": 1943587,
+        "firmware_gyro_peak_z_urads": 865760,
+        "firmware_gyro_angle_x_internal": 147,
+        "firmware_linear_impact_umps2": 13807468,
+        "sample_count": 128
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V03-punch_forward-1787911518005",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 86,
+      "scores": {
+        "punch_forward": 200,
+        "flick_up": 212,
+        "swipe_side": 320,
+        "wrist_roll": -16
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4041565,
+        "firmware_accel_peak_y_umps2": 8296425,
+        "firmware_accel_peak_z_umps2": 6196577,
+        "firmware_gyro_peak_x_urads": 628145,
+        "firmware_gyro_peak_y_urads": 1417309,
+        "firmware_gyro_peak_z_urads": 1348574,
+        "firmware_gyro_angle_x_internal": 87,
+        "firmware_linear_impact_umps2": 8628201,
+        "sample_count": 124
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V03-punch_forward-1787911520682",
+      "expected": "punch_forward",
+      "predicted": "punch_forward",
+      "confidence_q8": 15,
+      "scores": {
+        "punch_forward": 356,
+        "flick_up": 282,
+        "swipe_side": 335,
+        "wrist_roll": -26
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 7666349,
+        "firmware_accel_peak_y_umps2": 9986846,
+        "firmware_accel_peak_z_umps2": 8933858,
+        "firmware_gyro_peak_x_urads": 999884,
+        "firmware_gyro_peak_y_urads": 1422367,
+        "firmware_gyro_peak_z_urads": 1118389,
+        "firmware_gyro_angle_x_internal": 126,
+        "firmware_linear_impact_umps2": 13226690,
+        "sample_count": 101
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V03-punch_forward-1787911525068",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 117,
+      "scores": {
+        "punch_forward": 154,
+        "flick_up": 142,
+        "swipe_side": 285,
+        "wrist_roll": -16
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3466650,
+        "firmware_accel_peak_y_umps2": 7624670,
+        "firmware_accel_peak_z_umps2": 4170278,
+        "firmware_gyro_peak_x_urads": 813077,
+        "firmware_gyro_peak_y_urads": 1272717,
+        "firmware_gyro_peak_z_urads": 1529874,
+        "firmware_gyro_angle_x_internal": 103,
+        "firmware_linear_impact_umps2": 8372788,
+        "sample_count": 135
+      }
+    },
+    {
+      "trial_id": "P01-PUNCH-V03-punch_forward-1787911528448",
+      "expected": "punch_forward",
+      "predicted": "swipe_side",
+      "confidence_q8": 147,
+      "scores": {
+        "punch_forward": 156,
+        "flick_up": 177,
+        "swipe_side": 420,
+        "wrist_roll": -20
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3629687,
+        "firmware_accel_peak_y_umps2": 10201367,
+        "firmware_accel_peak_z_umps2": 5731987,
+        "firmware_gyro_peak_x_urads": 918658,
+        "firmware_gyro_peak_y_urads": 1813861,
+        "firmware_gyro_peak_z_urads": 1484536,
+        "firmware_gyro_angle_x_internal": 142,
+        "firmware_linear_impact_umps2": 10378778,
+        "sample_count": 112
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V01-wrist_roll-1787912318745",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 110,
+      "scores": {
+        "punch_forward": 558,
+        "flick_up": 984,
+        "swipe_side": 340,
+        "wrist_roll": -58
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 11889337,
+        "firmware_accel_peak_y_umps2": 10703958,
+        "firmware_accel_peak_z_umps2": 28169601,
+        "firmware_gyro_peak_x_urads": 2238317,
+        "firmware_gyro_peak_y_urads": 2660233,
+        "firmware_gyro_peak_z_urads": 2518178,
+        "firmware_gyro_angle_x_internal": 336,
+        "firmware_linear_impact_umps2": 29354191,
+        "sample_count": 104
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V01-wrist_roll-1787912322192",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 39,
+      "scores": {
+        "punch_forward": 654,
+        "flick_up": 774,
+        "swipe_side": 140,
+        "wrist_roll": -46
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 13440014,
+        "firmware_accel_peak_y_umps2": 6266449,
+        "firmware_accel_peak_z_umps2": 22742847,
+        "firmware_gyro_peak_x_urads": 2202906,
+        "firmware_gyro_peak_y_urads": 2624098,
+        "firmware_gyro_peak_z_urads": 2534069,
+        "firmware_gyro_angle_x_internal": 297,
+        "firmware_linear_impact_umps2": 23844334,
+        "sample_count": 108
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V01-wrist_roll-1787912324033",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 20,
+      "scores": {
+        "punch_forward": 551,
+        "flick_up": 599,
+        "swipe_side": 115,
+        "wrist_roll": -36
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 11128096,
+        "firmware_accel_peak_y_umps2": 5137458,
+        "firmware_accel_peak_z_umps2": 17584548,
+        "firmware_gyro_peak_x_urads": 1965114,
+        "firmware_gyro_peak_y_urads": 2601864,
+        "firmware_gyro_peak_z_urads": 2482568,
+        "firmware_gyro_angle_x_internal": 143,
+        "firmware_linear_impact_umps2": 18636165,
+        "sample_count": 79
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V01-wrist_roll-1787912326947",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 63,
+      "scores": {
+        "punch_forward": 608,
+        "flick_up": 809,
+        "swipe_side": 195,
+        "wrist_roll": -48
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 12872454,
+        "firmware_accel_peak_y_umps2": 7873514,
+        "firmware_accel_peak_z_umps2": 23584993,
+        "firmware_gyro_peak_x_urads": 2103545,
+        "firmware_gyro_peak_y_urads": 2610960,
+        "firmware_gyro_peak_z_urads": 2560614,
+        "firmware_gyro_angle_x_internal": 384,
+        "firmware_linear_impact_umps2": 24691258,
+        "sample_count": 132
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V01-wrist_roll-1787912329515",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 37,
+      "scores": {
+        "punch_forward": 601,
+        "flick_up": 704,
+        "swipe_side": 195,
+        "wrist_roll": -46
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 12145536,
+        "firmware_accel_peak_y_umps2": 7734996,
+        "firmware_accel_peak_z_umps2": 20874679,
+        "firmware_gyro_peak_x_urads": 2104277,
+        "firmware_gyro_peak_y_urads": 2519193,
+        "firmware_gyro_peak_z_urads": 2586774,
+        "firmware_gyro_angle_x_internal": 498,
+        "firmware_linear_impact_umps2": 23642449,
+        "sample_count": 124
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V01-wrist_roll-1787912332679",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 36,
+      "scores": {
+        "punch_forward": 754,
+        "flick_up": 879,
+        "swipe_side": 75,
+        "wrist_roll": -58
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 15478570,
+        "firmware_accel_peak_y_umps2": 5888894,
+        "firmware_accel_peak_z_umps2": 25768198,
+        "firmware_gyro_peak_x_urads": 2472008,
+        "firmware_gyro_peak_y_urads": 2597054,
+        "firmware_gyro_peak_z_urads": 2543481,
+        "firmware_gyro_angle_x_internal": 281,
+        "firmware_linear_impact_umps2": 29666130,
+        "sample_count": 124
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V01-wrist_roll-1787912336445",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 125,
+      "scores": {
+        "punch_forward": 501,
+        "flick_up": 984,
+        "swipe_side": 260,
+        "wrist_roll": -62
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 10142527,
+        "firmware_accel_peak_y_umps2": 8488882,
+        "firmware_accel_peak_z_umps2": 28971295,
+        "firmware_gyro_peak_x_urads": 2456360,
+        "firmware_gyro_peak_y_urads": 2514792,
+        "firmware_gyro_peak_z_urads": 2487167,
+        "firmware_gyro_angle_x_internal": 344,
+        "firmware_linear_impact_umps2": 31410069,
+        "sample_count": 148
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V01-wrist_roll-1787912339297",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 22,
+      "scores": {
+        "punch_forward": 803,
+        "flick_up": 879,
+        "swipe_side": 155,
+        "wrist_roll": -54
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 16372202,
+        "firmware_accel_peak_y_umps2": 7480022,
+        "firmware_accel_peak_z_umps2": 25697100,
+        "firmware_gyro_peak_x_urads": 2769918,
+        "firmware_gyro_peak_y_urads": 2539521,
+        "firmware_gyro_peak_z_urads": 2560031,
+        "firmware_gyro_angle_x_internal": 611,
+        "firmware_linear_impact_umps2": 27489895,
+        "sample_count": 117
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V01-wrist_roll-1787912342591",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 115,
+      "scores": {
+        "punch_forward": 557,
+        "flick_up": 1019,
+        "swipe_side": 205,
+        "wrist_roll": -60
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 11777786,
+        "firmware_accel_peak_y_umps2": 7758286,
+        "firmware_accel_peak_z_umps2": 29155170,
+        "firmware_gyro_peak_x_urads": 2836869,
+        "firmware_gyro_peak_y_urads": 2545325,
+        "firmware_gyro_peak_z_urads": 2471612,
+        "firmware_gyro_angle_x_internal": 568,
+        "firmware_linear_impact_umps2": 30178973,
+        "sample_count": 151
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V01-wrist_roll-1787912346997",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 107,
+      "scores": {
+        "punch_forward": 609,
+        "flick_up": 1054,
+        "swipe_side": 150,
+        "wrist_roll": -62
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 12942326,
+        "firmware_accel_peak_y_umps2": 6362064,
+        "firmware_accel_peak_z_umps2": 30197127,
+        "firmware_gyro_peak_x_urads": 2538492,
+        "firmware_gyro_peak_y_urads": 2731281,
+        "firmware_gyro_peak_z_urads": 2627187,
+        "firmware_gyro_angle_x_internal": 431,
+        "firmware_linear_impact_umps2": 31615212,
+        "sample_count": 147
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V02-wrist_roll-1787912360298",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 85,
+      "scores": {
+        "punch_forward": 656,
+        "flick_up": 984,
+        "swipe_side": 185,
+        "wrist_roll": -60
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 13677825,
+        "firmware_accel_peak_y_umps2": 7725188,
+        "firmware_accel_peak_z_umps2": 28879358,
+        "firmware_gyro_peak_x_urads": 2520233,
+        "firmware_gyro_peak_y_urads": 2699614,
+        "firmware_gyro_peak_z_urads": 2467602,
+        "firmware_gyro_angle_x_internal": 475,
+        "firmware_linear_impact_umps2": 30811581,
+        "sample_count": 134
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V02-wrist_roll-1787912362876",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 103,
+      "scores": {
+        "punch_forward": 607,
+        "flick_up": 1019,
+        "swipe_side": 420,
+        "wrist_roll": -62
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 12773162,
+        "firmware_accel_peak_y_umps2": 12095277,
+        "firmware_accel_peak_z_umps2": 29529049,
+        "firmware_gyro_peak_x_urads": 2510313,
+        "firmware_gyro_peak_y_urads": 2630776,
+        "firmware_gyro_peak_z_urads": 2589409,
+        "firmware_gyro_angle_x_internal": 456,
+        "firmware_linear_impact_umps2": 31206935,
+        "sample_count": 129
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V02-wrist_roll-1787912365511",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 97,
+      "scores": {
+        "punch_forward": 609,
+        "flick_up": 984,
+        "swipe_side": 150,
+        "wrist_roll": -62
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 12909229,
+        "firmware_accel_peak_y_umps2": 6695491,
+        "firmware_accel_peak_z_umps2": 28932069,
+        "firmware_gyro_peak_x_urads": 2408092,
+        "firmware_gyro_peak_y_urads": 2720765,
+        "firmware_gyro_peak_z_urads": 2516182,
+        "firmware_gyro_angle_x_internal": 315,
+        "firmware_linear_impact_umps2": 31459855,
+        "sample_count": 133
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V02-wrist_roll-1787912368131",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 103,
+      "scores": {
+        "punch_forward": 605,
+        "flick_up": 1019,
+        "swipe_side": 150,
+        "wrist_roll": -60
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 12523091,
+        "firmware_accel_peak_y_umps2": 6097284,
+        "firmware_accel_peak_z_umps2": 29130654,
+        "firmware_gyro_peak_x_urads": 2663165,
+        "firmware_gyro_peak_y_urads": 2706861,
+        "firmware_gyro_peak_z_urads": 2602912,
+        "firmware_gyro_angle_x_internal": 486,
+        "firmware_linear_impact_umps2": 30838268,
+        "sample_count": 141
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V02-wrist_roll-1787912370674",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 73,
+      "scores": {
+        "punch_forward": 700,
+        "flick_up": 984,
+        "swipe_side": 85,
+        "wrist_roll": -60
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 14048025,
+        "firmware_accel_peak_y_umps2": 5073716,
+        "firmware_accel_peak_z_umps2": 28444188,
+        "firmware_gyro_peak_x_urads": 2592352,
+        "firmware_gyro_peak_y_urads": 2601725,
+        "firmware_gyro_peak_z_urads": 2537074,
+        "firmware_gyro_angle_x_internal": 407,
+        "firmware_linear_impact_umps2": 30123061,
+        "sample_count": 133
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V02-wrist_roll-1787912373214",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 79,
+      "scores": {
+        "punch_forward": 653,
+        "flick_up": 949,
+        "swipe_side": 95,
+        "wrist_roll": -58
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 13335818,
+        "firmware_accel_peak_y_umps2": 5936702,
+        "firmware_accel_peak_z_umps2": 27272294,
+        "firmware_gyro_peak_x_urads": 2510874,
+        "firmware_gyro_peak_y_urads": 2754598,
+        "firmware_gyro_peak_z_urads": 2727389,
+        "firmware_gyro_angle_x_internal": 499,
+        "firmware_linear_impact_umps2": 29097738,
+        "sample_count": 137
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V02-wrist_roll-1787912375908",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 127,
+      "scores": {
+        "punch_forward": 508,
+        "flick_up": 1019,
+        "swipe_side": 260,
+        "wrist_roll": -62
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 10805702,
+        "firmware_accel_peak_y_umps2": 8097842,
+        "firmware_accel_peak_z_umps2": 29793828,
+        "firmware_gyro_peak_x_urads": 2622180,
+        "firmware_gyro_peak_y_urads": 2926123,
+        "firmware_gyro_peak_z_urads": 2715876,
+        "firmware_gyro_angle_x_internal": 445,
+        "firmware_linear_impact_umps2": 31816452,
+        "sample_count": 131
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V02-wrist_roll-1787912378443",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 101,
+      "scores": {
+        "punch_forward": 553,
+        "flick_up": 916,
+        "swipe_side": 115,
+        "wrist_roll": -56
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 11364681,
+        "firmware_accel_peak_y_umps2": 5453723,
+        "firmware_accel_peak_z_umps2": 26739056,
+        "firmware_gyro_peak_x_urads": 2581010,
+        "firmware_gyro_peak_y_urads": 3138854,
+        "firmware_gyro_peak_z_urads": 2544024,
+        "firmware_gyro_angle_x_internal": 389,
+        "firmware_linear_impact_umps2": 28080251,
+        "sample_count": 134
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V02-wrist_roll-1787912380740",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 117,
+      "scores": {
+        "punch_forward": 550,
+        "flick_up": 1019,
+        "swipe_side": 205,
+        "wrist_roll": -62
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 11026352,
+        "firmware_accel_peak_y_umps2": 7303503,
+        "firmware_accel_peak_z_umps2": 29564598,
+        "firmware_gyro_peak_x_urads": 2588225,
+        "firmware_gyro_peak_y_urads": 2838673,
+        "firmware_gyro_peak_z_urads": 2569111,
+        "firmware_gyro_angle_x_internal": 352,
+        "firmware_linear_impact_umps2": 31050066,
+        "sample_count": 118
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V02-wrist_roll-1787912383080",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 105,
+      "scores": {
+        "punch_forward": 600,
+        "flick_up": 1021,
+        "swipe_side": 240,
+        "wrist_roll": -62
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 12040114,
+        "firmware_accel_peak_y_umps2": 8280491,
+        "firmware_accel_peak_z_umps2": 29661439,
+        "firmware_gyro_peak_x_urads": 2557956,
+        "firmware_gyro_peak_y_urads": 3614273,
+        "firmware_gyro_peak_z_urads": 2730729,
+        "firmware_gyro_angle_x_internal": 376,
+        "firmware_linear_impact_umps2": 31869218,
+        "sample_count": 119
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V03-wrist_roll-1787912394692",
+      "expected": "wrist_roll",
+      "predicted": "swipe_side",
+      "confidence_q8": 76,
+      "scores": {
+        "punch_forward": 258,
+        "flick_up": 280,
+        "swipe_side": 400,
+        "wrist_roll": -30
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 5821473,
+        "firmware_accel_peak_y_umps2": 10777507,
+        "firmware_accel_peak_z_umps2": 8830888,
+        "firmware_gyro_peak_x_urads": 767491,
+        "firmware_gyro_peak_y_urads": 430499,
+        "firmware_gyro_peak_z_urads": 123004,
+        "firmware_gyro_angle_x_internal": 40,
+        "firmware_linear_impact_umps2": 15100622,
+        "sample_count": 40
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V03-wrist_roll-1787912397101",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 73,
+      "scores": {
+        "punch_forward": 700,
+        "flick_up": 984,
+        "swipe_side": 130,
+        "wrist_roll": -60
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 14025961,
+        "firmware_accel_peak_y_umps2": 6211287,
+        "firmware_accel_peak_z_umps2": 28609675,
+        "firmware_gyro_peak_x_urads": 2379648,
+        "firmware_gyro_peak_y_urads": 2892292,
+        "firmware_gyro_peak_z_urads": 2565045,
+        "firmware_gyro_angle_x_internal": 466,
+        "firmware_linear_impact_umps2": 30807513,
+        "sample_count": 103
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V03-wrist_roll-1787912399331",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 79,
+      "scores": {
+        "punch_forward": 704,
+        "flick_up": 1023,
+        "swipe_side": 85,
+        "wrist_roll": -62
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 14417001,
+        "firmware_accel_peak_y_umps2": 5898701,
+        "firmware_accel_peak_z_umps2": 29232397,
+        "firmware_gyro_peak_x_urads": 2505001,
+        "firmware_gyro_peak_y_urads": 4731075,
+        "firmware_gyro_peak_z_urads": 3395006,
+        "firmware_gyro_angle_x_internal": 399,
+        "firmware_linear_impact_umps2": 31804702,
+        "sample_count": 113
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V03-wrist_roll-1787912401572",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 78,
+      "scores": {
+        "punch_forward": 704,
+        "flick_up": 1019,
+        "swipe_side": 85,
+        "wrist_roll": -62
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 14484422,
+        "firmware_accel_peak_y_umps2": 5583662,
+        "firmware_accel_peak_z_umps2": 29716601,
+        "firmware_gyro_peak_x_urads": 2779930,
+        "firmware_gyro_peak_y_urads": 2686661,
+        "firmware_gyro_peak_z_urads": 2464776,
+        "firmware_gyro_angle_x_internal": 498,
+        "firmware_linear_impact_umps2": 31703193,
+        "sample_count": 115
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V03-wrist_roll-1787912403707",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 65,
+      "scores": {
+        "punch_forward": 759,
+        "flick_up": 1019,
+        "swipe_side": 120,
+        "wrist_roll": -60
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 15964000,
+        "firmware_accel_peak_y_umps2": 6398839,
+        "firmware_accel_peak_z_umps2": 29088975,
+        "firmware_gyro_peak_x_urads": 2194811,
+        "firmware_gyro_peak_y_urads": 2815124,
+        "firmware_gyro_peak_z_urads": 2415194,
+        "firmware_gyro_angle_x_internal": 403,
+        "firmware_linear_impact_umps2": 30623172,
+        "sample_count": 109
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V03-wrist_roll-1787912406027",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 98,
+      "scores": {
+        "punch_forward": 607,
+        "flick_up": 986,
+        "swipe_side": 105,
+        "wrist_roll": -62
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 12795226,
+        "firmware_accel_peak_y_umps2": 5153396,
+        "firmware_accel_peak_z_umps2": 28859745,
+        "firmware_gyro_peak_x_urads": 2447587,
+        "firmware_gyro_peak_y_urads": 3027629,
+        "firmware_gyro_peak_z_urads": 2548833,
+        "firmware_gyro_angle_x_internal": 317,
+        "firmware_linear_impact_umps2": 31056813,
+        "sample_count": 120
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V03-wrist_roll-1787912410832",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 52,
+      "scores": {
+        "punch_forward": 808,
+        "flick_up": 1019,
+        "swipe_side": 110,
+        "wrist_roll": -62
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 16857631,
+        "firmware_accel_peak_y_umps2": 6344903,
+        "firmware_accel_peak_z_umps2": 29030136,
+        "firmware_gyro_peak_x_urads": 2317130,
+        "firmware_gyro_peak_y_urads": 2527607,
+        "firmware_gyro_peak_z_urads": 2379458,
+        "firmware_gyro_angle_x_internal": 574,
+        "firmware_linear_impact_umps2": 31733787,
+        "sample_count": 149
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V03-wrist_roll-1787912412270",
+      "expected": "wrist_roll",
+      "predicted": "punch_forward",
+      "confidence_q8": 76,
+      "scores": {
+        "punch_forward": 150,
+        "flick_up": 105,
+        "swipe_side": 105,
+        "wrist_roll": -10
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3092772,
+        "firmware_accel_peak_y_umps2": 3264389,
+        "firmware_accel_peak_z_umps2": 3456845,
+        "firmware_gyro_peak_x_urads": 451349,
+        "firmware_gyro_peak_y_urads": 631004,
+        "firmware_gyro_peak_z_urads": 193263,
+        "firmware_gyro_angle_x_internal": 16,
+        "firmware_linear_impact_umps2": 5671970,
+        "sample_count": 34
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V03-wrist_roll-1787912414732",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 28,
+      "scores": {
+        "punch_forward": 904,
+        "flick_up": 1019,
+        "swipe_side": 90,
+        "wrist_roll": -60
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 18469599,
+        "firmware_accel_peak_y_umps2": 6261546,
+        "firmware_accel_peak_z_umps2": 29318206,
+        "firmware_gyro_peak_x_urads": 2468055,
+        "firmware_gyro_peak_y_urads": 2753569,
+        "firmware_gyro_peak_z_urads": 2529713,
+        "firmware_gyro_angle_x_internal": 487,
+        "firmware_linear_impact_umps2": 30448060,
+        "sample_count": 125
+      }
+    },
+    {
+      "trial_id": "P01-ROLL-V03-wrist_roll-1787912415704",
+      "expected": "wrist_roll",
+      "predicted": "flick_up",
+      "confidence_q8": 59,
+      "scores": {
+        "punch_forward": 753,
+        "flick_up": 984,
+        "swipe_side": 75,
+        "wrist_roll": -60
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 15370697,
+        "firmware_accel_peak_y_umps2": 5182815,
+        "firmware_accel_peak_z_umps2": 28277475,
+        "firmware_gyro_peak_x_urads": 2697011,
+        "firmware_gyro_peak_y_urads": 2526283,
+        "firmware_gyro_peak_z_urads": 2540474,
+        "firmware_gyro_angle_x_internal": 655,
+        "firmware_linear_impact_umps2": 30591711,
+        "sample_count": 112
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V01-swipe_side-1787912032317",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 170,
+      "scores": {
+        "punch_forward": 851,
+        "flick_up": 282,
+        "swipe_side": 100,
+        "wrist_roll": -36
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 17117507,
+        "firmware_accel_peak_y_umps2": 6332644,
+        "firmware_accel_peak_z_umps2": 8925277,
+        "firmware_gyro_peak_x_urads": 1350934,
+        "firmware_gyro_peak_y_urads": 1573452,
+        "firmware_gyro_peak_z_urads": 2483253,
+        "firmware_gyro_angle_x_internal": 171,
+        "firmware_linear_impact_umps2": 18413055,
+        "sample_count": 111
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V01-swipe_side-1787912034722",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 106,
+      "scores": {
+        "punch_forward": 606,
+        "flick_up": 352,
+        "swipe_side": 150,
+        "wrist_roll": -32
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 12681224,
+        "firmware_accel_peak_y_umps2": 6517746,
+        "firmware_accel_peak_z_umps2": 10371758,
+        "firmware_gyro_peak_x_urads": 2017552,
+        "firmware_gyro_peak_y_urads": 1290467,
+        "firmware_gyro_peak_z_urads": 2500551,
+        "firmware_gyro_angle_x_internal": 299,
+        "firmware_linear_impact_umps2": 16149333,
+        "sample_count": 102
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V01-swipe_side-1787912038076",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 117,
+      "scores": {
+        "punch_forward": 651,
+        "flick_up": 352,
+        "swipe_side": 140,
+        "wrist_roll": -28
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 13106588,
+        "firmware_accel_peak_y_umps2": 6596198,
+        "firmware_accel_peak_z_umps2": 10252853,
+        "firmware_gyro_peak_x_urads": 1679849,
+        "firmware_gyro_peak_y_urads": 1216247,
+        "firmware_gyro_peak_z_urads": 2445622,
+        "firmware_gyro_angle_x_internal": 321,
+        "firmware_linear_impact_umps2": 14474322,
+        "sample_count": 111
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V01-swipe_side-1787912040211",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 186,
+      "scores": {
+        "punch_forward": 657,
+        "flick_up": 177,
+        "swipe_side": 50,
+        "wrist_roll": -28
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 13748924,
+        "firmware_accel_peak_y_umps2": 4705966,
+        "firmware_accel_peak_z_umps2": 5432885,
+        "firmware_gyro_peak_x_urads": 1137860,
+        "firmware_gyro_peak_y_urads": 1178916,
+        "firmware_gyro_peak_z_urads": 2456082,
+        "firmware_gyro_angle_x_internal": 133,
+        "firmware_linear_impact_umps2": 14613453,
+        "sample_count": 105
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V01-swipe_side-1787912043244",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 173,
+      "scores": {
+        "punch_forward": 554,
+        "flick_up": 177,
+        "swipe_side": 70,
+        "wrist_roll": -26
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 11403909,
+        "firmware_accel_peak_y_umps2": 4371315,
+        "firmware_accel_peak_z_umps2": 5819021,
+        "firmware_gyro_peak_x_urads": 1644406,
+        "firmware_gyro_peak_y_urads": 1430188,
+        "firmware_gyro_peak_z_urads": 2314573,
+        "firmware_gyro_angle_x_internal": 299,
+        "firmware_linear_impact_umps2": 13270573,
+        "sample_count": 129
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V01-swipe_side-1787912045749",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 121,
+      "scores": {
+        "punch_forward": 604,
+        "flick_up": 317,
+        "swipe_side": 105,
+        "wrist_roll": -26
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 12447090,
+        "firmware_accel_peak_y_umps2": 5059006,
+        "firmware_accel_peak_z_umps2": 9763747,
+        "firmware_gyro_peak_x_urads": 1688068,
+        "firmware_gyro_peak_y_urads": 1830789,
+        "firmware_gyro_peak_z_urads": 2557274,
+        "firmware_gyro_angle_x_internal": 271,
+        "firmware_linear_impact_umps2": 13192169,
+        "sample_count": 125
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V01-swipe_side-1787912048513",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 165,
+      "scores": {
+        "punch_forward": 403,
+        "flick_up": 142,
+        "swipe_side": 100,
+        "wrist_roll": -16
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 8394493,
+        "firmware_accel_peak_y_umps2": 4110213,
+        "firmware_accel_peak_z_umps2": 4097954,
+        "firmware_gyro_peak_x_urads": 1192435,
+        "firmware_gyro_peak_y_urads": 1456027,
+        "firmware_gyro_peak_z_urads": 2465550,
+        "firmware_gyro_angle_x_internal": 242,
+        "firmware_linear_impact_umps2": 8950310,
+        "sample_count": 134
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V01-swipe_side-1787912051815",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 170,
+      "scores": {
+        "punch_forward": 750,
+        "flick_up": 249,
+        "swipe_side": 120,
+        "wrist_roll": -32
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 15038498,
+        "firmware_accel_peak_y_umps2": 6929624,
+        "firmware_accel_peak_z_umps2": 7732542,
+        "firmware_gyro_peak_x_urads": 2520539,
+        "firmware_gyro_peak_y_urads": 2329409,
+        "firmware_gyro_peak_z_urads": 2307199,
+        "firmware_gyro_angle_x_internal": 409,
+        "firmware_linear_impact_umps2": 16356824,
+        "sample_count": 109
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V01-swipe_side-1787912054391",
+      "expected": "swipe_side",
+      "predicted": "flick_up",
+      "confidence_q8": 110,
+      "scores": {
+        "punch_forward": 557,
+        "flick_up": 982,
+        "swipe_side": 385,
+        "wrist_roll": -64
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 11723851,
+        "firmware_accel_peak_y_umps2": 11549782,
+        "firmware_accel_peak_z_umps2": 28526319,
+        "firmware_gyro_peak_x_urads": 1756954,
+        "firmware_gyro_peak_y_urads": 1633629,
+        "firmware_gyro_peak_z_urads": 2494257,
+        "firmware_gyro_angle_x_internal": 393,
+        "firmware_linear_impact_umps2": 32466705,
+        "sample_count": 129
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V01-swipe_side-1787912056673",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 26,
+      "scores": {
+        "punch_forward": 706,
+        "flick_up": 634,
+        "swipe_side": 130,
+        "wrist_roll": -48
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 14679330,
+        "firmware_accel_peak_y_umps2": 6938205,
+        "firmware_accel_peak_z_umps2": 18729475,
+        "firmware_gyro_peak_x_urads": 2321828,
+        "firmware_gyro_peak_y_urads": 2134871,
+        "firmware_gyro_peak_z_urads": 2438053,
+        "firmware_gyro_angle_x_internal": 389,
+        "firmware_linear_impact_umps2": 24479463,
+        "sample_count": 105
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V02-swipe_side-1787912074000",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 182,
+      "scores": {
+        "punch_forward": 753,
+        "flick_up": 214,
+        "swipe_side": 120,
+        "wrist_roll": -30
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 15330246,
+        "firmware_accel_peak_y_umps2": 6526326,
+        "firmware_accel_peak_z_umps2": 6556971,
+        "firmware_gyro_peak_x_urads": 1430827,
+        "firmware_gyro_peak_y_urads": 2127109,
+        "firmware_gyro_peak_z_urads": 2360576,
+        "firmware_gyro_angle_x_internal": 233,
+        "firmware_linear_impact_umps2": 15352786,
+        "sample_count": 112
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V02-swipe_side-1787912077386",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 182,
+      "scores": {
+        "punch_forward": 752,
+        "flick_up": 214,
+        "swipe_side": 30,
+        "wrist_roll": -30
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 15246890,
+        "firmware_accel_peak_y_umps2": 4779517,
+        "firmware_accel_peak_z_umps2": 6610907,
+        "firmware_gyro_peak_x_urads": 1517786,
+        "firmware_gyro_peak_y_urads": 2271301,
+        "firmware_gyro_peak_z_urads": 2461391,
+        "firmware_gyro_angle_x_internal": 245,
+        "firmware_linear_impact_umps2": 15517825,
+        "sample_count": 115
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V02-swipe_side-1787912079536",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 158,
+      "scores": {
+        "punch_forward": 659,
+        "flick_up": 249,
+        "swipe_side": 50,
+        "wrist_roll": -28
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 13924218,
+        "firmware_accel_peak_y_umps2": 4861647,
+        "firmware_accel_peak_z_umps2": 7188274,
+        "firmware_gyro_peak_x_urads": 1578334,
+        "firmware_gyro_peak_y_urads": 2036254,
+        "firmware_gyro_peak_z_urads": 2511496,
+        "firmware_gyro_angle_x_internal": 224,
+        "firmware_linear_impact_umps2": 14671414,
+        "sample_count": 106
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V02-swipe_side-1787912082340",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 171,
+      "scores": {
+        "punch_forward": 759,
+        "flick_up": 249,
+        "swipe_side": 75,
+        "wrist_roll": -32
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 15999550,
+        "firmware_accel_peak_y_umps2": 5136233,
+        "firmware_accel_peak_z_umps2": 7345182,
+        "firmware_gyro_peak_x_urads": 1989398,
+        "firmware_gyro_peak_y_urads": 2075863,
+        "firmware_gyro_peak_z_urads": 2512556,
+        "firmware_gyro_angle_x_internal": 293,
+        "firmware_linear_impact_umps2": 16387801,
+        "sample_count": 121
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V02-swipe_side-1787912085669",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 89,
+      "scores": {
+        "punch_forward": 655,
+        "flick_up": 424,
+        "swipe_side": 275,
+        "wrist_roll": -34
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 13545436,
+        "firmware_accel_peak_y_umps2": 9638711,
+        "firmware_accel_peak_z_umps2": 12950906,
+        "firmware_gyro_peak_x_urads": 1547973,
+        "firmware_gyro_peak_y_urads": 2229302,
+        "firmware_gyro_peak_z_urads": 2430273,
+        "firmware_gyro_angle_x_internal": 233,
+        "firmware_linear_impact_umps2": 17286730,
+        "sample_count": 109
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V02-swipe_side-1787912089309",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 143,
+      "scores": {
+        "punch_forward": 808,
+        "flick_up": 352,
+        "swipe_side": 65,
+        "wrist_roll": -38
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 16891955,
+        "firmware_accel_peak_y_umps2": 5534629,
+        "firmware_accel_peak_z_umps2": 10643893,
+        "firmware_gyro_peak_x_urads": 2385739,
+        "firmware_gyro_peak_y_urads": 1779529,
+        "firmware_gyro_peak_z_urads": 2584025,
+        "firmware_gyro_angle_x_internal": 392,
+        "firmware_linear_impact_umps2": 19990961,
+        "sample_count": 127
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V02-swipe_side-1787912091588",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 159,
+      "scores": {
+        "punch_forward": 756,
+        "flick_up": 284,
+        "swipe_side": 210,
+        "wrist_roll": -32
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 15648962,
+        "firmware_accel_peak_y_umps2": 8475398,
+        "firmware_accel_peak_z_umps2": 8010808,
+        "firmware_gyro_peak_x_urads": 1658119,
+        "firmware_gyro_peak_y_urads": 2336591,
+        "firmware_gyro_peak_z_urads": 2376212,
+        "firmware_gyro_angle_x_internal": 243,
+        "firmware_linear_impact_umps2": 16117157,
+        "sample_count": 108
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V02-swipe_side-1787912094190",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 171,
+      "scores": {
+        "punch_forward": 754,
+        "flick_up": 247,
+        "swipe_side": 120,
+        "wrist_roll": -34
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 15406248,
+        "firmware_accel_peak_y_umps2": 6731040,
+        "firmware_accel_peak_z_umps2": 7826933,
+        "firmware_gyro_peak_x_urads": 1879784,
+        "firmware_gyro_peak_y_urads": 1746723,
+        "firmware_gyro_peak_z_urads": 2416841,
+        "firmware_gyro_angle_x_internal": 329,
+        "firmware_linear_impact_umps2": 17137744,
+        "sample_count": 108
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V02-swipe_side-1787912097477",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 129,
+      "scores": {
+        "punch_forward": 507,
+        "flick_up": 249,
+        "swipe_side": 125,
+        "wrist_roll": -24
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 10762799,
+        "firmware_accel_peak_y_umps2": 5458627,
+        "firmware_accel_peak_z_umps2": 7074273,
+        "firmware_gyro_peak_x_urads": 1831861,
+        "firmware_gyro_peak_y_urads": 2240612,
+        "firmware_gyro_peak_z_urads": 2416280,
+        "firmware_gyro_angle_x_internal": 335,
+        "firmware_linear_impact_umps2": 12609698,
+        "sample_count": 115
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V02-swipe_side-1787912100085",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 191,
+      "scores": {
+        "punch_forward": 709,
+        "flick_up": 177,
+        "swipe_side": 85,
+        "wrist_roll": -32
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 14978433,
+        "firmware_accel_peak_y_umps2": 5387528,
+        "firmware_accel_peak_z_umps2": 5921991,
+        "firmware_gyro_peak_x_urads": 1374627,
+        "firmware_gyro_peak_y_urads": 1722118,
+        "firmware_gyro_peak_z_urads": 2454328,
+        "firmware_gyro_angle_x_internal": 225,
+        "firmware_linear_impact_umps2": 16388368,
+        "sample_count": 107
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912235424",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 187,
+      "scores": {
+        "punch_forward": 802,
+        "flick_up": 212,
+        "swipe_side": 110,
+        "wrist_roll": -34
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 16230006,
+        "firmware_accel_peak_y_umps2": 6825428,
+        "firmware_accel_peak_z_umps2": 6232126,
+        "firmware_gyro_peak_x_urads": 1977754,
+        "firmware_gyro_peak_y_urads": 1773531,
+        "firmware_gyro_peak_z_urads": 2559876,
+        "firmware_gyro_angle_x_internal": 245,
+        "firmware_linear_impact_umps2": 17393647,
+        "sample_count": 112
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912238325",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 132,
+      "scores": {
+        "punch_forward": 658,
+        "flick_up": 315,
+        "swipe_side": 230,
+        "wrist_roll": -30
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 13862926,
+        "firmware_accel_peak_y_umps2": 8412879,
+        "firmware_accel_peak_z_umps2": 9605614,
+        "firmware_gyro_peak_x_urads": 2110360,
+        "firmware_gyro_peak_y_urads": 923479,
+        "firmware_gyro_peak_z_urads": 2678759,
+        "firmware_gyro_angle_x_internal": 380,
+        "firmware_linear_impact_umps2": 15392583,
+        "sample_count": 114
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912241512",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 151,
+      "scores": {
+        "punch_forward": 609,
+        "flick_up": 247,
+        "swipe_side": 105,
+        "wrist_roll": -26
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 12916584,
+        "firmware_accel_peak_y_umps2": 5405917,
+        "firmware_accel_peak_z_umps2": 7986291,
+        "firmware_gyro_peak_x_urads": 1877667,
+        "firmware_gyro_peak_y_urads": 1176899,
+        "firmware_gyro_peak_z_urads": 2426091,
+        "firmware_gyro_angle_x_internal": 419,
+        "firmware_linear_impact_umps2": 13091795,
+        "sample_count": 115
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912244625",
+      "expected": "swipe_side",
+      "predicted": "flick_up",
+      "confidence_q8": 15,
+      "scores": {
+        "punch_forward": 558,
+        "flick_up": 595,
+        "swipe_side": 115,
+        "wrist_roll": -38
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 11841530,
+        "firmware_accel_peak_y_umps2": 5789602,
+        "firmware_accel_peak_z_umps2": 17850554,
+        "firmware_gyro_peak_x_urads": 2351259,
+        "firmware_gyro_peak_y_urads": 960835,
+        "firmware_gyro_peak_z_urads": 2334396,
+        "firmware_gyro_angle_x_internal": 355,
+        "firmware_linear_impact_umps2": 19921260,
+        "sample_count": 114
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912246761",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 126,
+      "scores": {
+        "punch_forward": 700,
+        "flick_up": 352,
+        "swipe_side": 85,
+        "wrist_roll": -30
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 14028413,
+        "firmware_accel_peak_y_umps2": 5249009,
+        "firmware_accel_peak_z_umps2": 10874350,
+        "firmware_gyro_peak_x_urads": 2152154,
+        "firmware_gyro_peak_y_urads": 1227695,
+        "firmware_gyro_peak_z_urads": 2222959,
+        "firmware_gyro_angle_x_internal": 454,
+        "firmware_linear_impact_umps2": 15676449,
+        "sample_count": 114
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912256487",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 127,
+      "scores": {
+        "punch_forward": 702,
+        "flick_up": 352,
+        "swipe_side": 130,
+        "wrist_roll": -28
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 14242934,
+        "firmware_accel_peak_y_umps2": 6472389,
+        "firmware_accel_peak_z_umps2": 10562989,
+        "firmware_gyro_peak_x_urads": 1666270,
+        "firmware_gyro_peak_y_urads": 1738615,
+        "firmware_gyro_peak_z_urads": 2445124,
+        "firmware_gyro_angle_x_internal": 301,
+        "firmware_linear_impact_umps2": 14796270,
+        "sample_count": 113
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912272249",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 109,
+      "scores": {
+        "punch_forward": 702,
+        "flick_up": 212,
+        "swipe_side": 400,
+        "wrist_roll": -38
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 14200030,
+        "firmware_accel_peak_y_umps2": 12877358,
+        "firmware_accel_peak_z_umps2": 6726136,
+        "firmware_gyro_peak_x_urads": 1862469,
+        "firmware_gyro_peak_y_urads": 1286698,
+        "firmware_gyro_peak_z_urads": 2566781,
+        "firmware_gyro_angle_x_internal": 284,
+        "firmware_linear_impact_umps2": 19193930,
+        "sample_count": 115
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912274906",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 108,
+      "scores": {
+        "punch_forward": 559,
+        "flick_up": 321,
+        "swipe_side": 115,
+        "wrist_roll": -24
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 11970242,
+        "firmware_accel_peak_y_umps2": 5696439,
+        "firmware_accel_peak_z_umps2": 9421739,
+        "firmware_gyro_peak_x_urads": 1664180,
+        "firmware_gyro_peak_y_urads": 3045754,
+        "firmware_gyro_peak_z_urads": 2893527,
+        "firmware_gyro_angle_x_internal": 451,
+        "firmware_linear_impact_umps2": 12989834,
+        "sample_count": 124
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912277678",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 60,
+      "scores": {
+        "punch_forward": 556,
+        "flick_up": 424,
+        "swipe_side": 70,
+        "wrist_roll": -30
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 11649075,
+        "firmware_accel_peak_y_umps2": 4654482,
+        "firmware_accel_peak_z_umps2": 12852841,
+        "firmware_gyro_peak_x_urads": 1932751,
+        "firmware_gyro_peak_y_urads": 2101490,
+        "firmware_gyro_peak_z_urads": 2647795,
+        "firmware_gyro_angle_x_internal": 447,
+        "firmware_linear_impact_umps2": 15609336,
+        "sample_count": 126
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912280412",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 190,
+      "scores": {
+        "punch_forward": 705,
+        "flick_up": 177,
+        "swipe_side": 130,
+        "wrist_roll": -28
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 14502810,
+        "firmware_accel_peak_y_umps2": 6076445,
+        "firmware_accel_peak_z_umps2": 5728310,
+        "firmware_gyro_peak_x_urads": 1723676,
+        "firmware_gyro_peak_y_urads": 1938526,
+        "firmware_gyro_peak_z_urads": 2325216,
+        "firmware_gyro_angle_x_internal": 282,
+        "firmware_linear_impact_umps2": 14789124,
+        "sample_count": 135
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912283346",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 103,
+      "scores": {
+        "punch_forward": 656,
+        "flick_up": 389,
+        "swipe_side": 185,
+        "wrist_roll": -38
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 13696213,
+        "firmware_accel_peak_y_umps2": 7315761,
+        "firmware_accel_peak_z_umps2": 11857465,
+        "firmware_gyro_peak_x_urads": 1666617,
+        "firmware_gyro_peak_y_urads": 2442073,
+        "firmware_gyro_peak_z_urads": 2478883,
+        "firmware_gyro_angle_x_internal": 211,
+        "firmware_linear_impact_umps2": 19537299,
+        "sample_count": 135
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912286813",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 132,
+      "scores": {
+        "punch_forward": 659,
+        "flick_up": 317,
+        "swipe_side": 275,
+        "wrist_roll": -36
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 13956089,
+        "firmware_accel_peak_y_umps2": 9577420,
+        "firmware_accel_peak_z_umps2": 9903491,
+        "firmware_gyro_peak_x_urads": 2393435,
+        "firmware_gyro_peak_y_urads": 1827204,
+        "firmware_gyro_peak_z_urads": 2461511,
+        "firmware_gyro_angle_x_internal": 382,
+        "firmware_linear_impact_umps2": 18418852,
+        "sample_count": 144
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912289345",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 153,
+      "scores": {
+        "punch_forward": 709,
+        "flick_up": 282,
+        "swipe_side": 85,
+        "wrist_roll": -30
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 14928174,
+        "firmware_accel_peak_y_umps2": 5033264,
+        "firmware_accel_peak_z_umps2": 8041453,
+        "firmware_gyro_peak_x_urads": 1573868,
+        "firmware_gyro_peak_y_urads": 1970834,
+        "firmware_gyro_peak_z_urads": 2297654,
+        "firmware_gyro_angle_x_internal": 272,
+        "firmware_linear_impact_umps2": 15538816,
+        "sample_count": 117
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912291965",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 107,
+      "scores": {
+        "punch_forward": 553,
+        "flick_up": 319,
+        "swipe_side": 115,
+        "wrist_roll": -26
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 11380618,
+        "firmware_accel_peak_y_umps2": 5230623,
+        "firmware_accel_peak_z_umps2": 9584774,
+        "firmware_gyro_peak_x_urads": 2444811,
+        "firmware_gyro_peak_y_urads": 2380827,
+        "firmware_gyro_peak_z_urads": 2400579,
+        "firmware_gyro_angle_x_internal": 490,
+        "firmware_linear_impact_umps2": 13508187,
+        "sample_count": 125
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912294717",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 122,
+      "scores": {
+        "punch_forward": 408,
+        "flick_up": 212,
+        "swipe_side": 145,
+        "wrist_roll": -20
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 8812501,
+        "firmware_accel_peak_y_umps2": 5830054,
+        "firmware_accel_peak_z_umps2": 6516519,
+        "firmware_gyro_peak_x_urads": 1897425,
+        "firmware_gyro_peak_y_urads": 1206018,
+        "firmware_gyro_peak_z_urads": 2391614,
+        "firmware_gyro_angle_x_internal": 403,
+        "firmware_linear_impact_umps2": 10522135,
+        "sample_count": 139
+      }
+    },
+    {
+      "trial_id": "P01-SWIPE-V03-swipe_side-1787912297777",
+      "expected": "swipe_side",
+      "predicted": "punch_forward",
+      "confidence_q8": 159,
+      "scores": {
+        "punch_forward": 854,
+        "flick_up": 319,
+        "swipe_side": 10,
+        "wrist_roll": -38
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 17469321,
+        "firmware_accel_peak_y_umps2": 4150665,
+        "firmware_accel_peak_z_umps2": 9992975,
+        "firmware_gyro_peak_x_urads": 2446847,
+        "firmware_gyro_peak_y_urads": 2517290,
+        "firmware_gyro_peak_z_urads": 2447548,
+        "firmware_gyro_angle_x_internal": 366,
+        "firmware_linear_impact_umps2": 19697855,
+        "sample_count": 138
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-01-unknown-1787969359298",
+      "expected": "unknown",
+      "predicted": "unknown",
+      "confidence_q8": 0,
+      "scores": {
+        "punch_forward": 151,
+        "flick_up": 74,
+        "swipe_side": 150,
+        "wrist_roll": -8
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3119741,
+        "firmware_accel_peak_y_umps2": 4003565,
+        "firmware_accel_peak_z_umps2": 2090041,
+        "firmware_gyro_peak_x_urads": 819892,
+        "firmware_gyro_peak_y_urads": 2112116,
+        "firmware_gyro_peak_z_urads": 330116,
+        "firmware_gyro_angle_x_internal": 127,
+        "firmware_linear_impact_umps2": 4871644,
+        "sample_count": 76
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-01-unknown-1787969366654",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 142,
+      "scores": {
+        "punch_forward": 59,
+        "flick_up": 284,
+        "swipe_side": 125,
+        "wrist_roll": -18
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 1990750,
+        "firmware_accel_peak_y_umps2": 3684848,
+        "firmware_accel_peak_z_umps2": 8513398,
+        "firmware_gyro_peak_x_urads": 895325,
+        "firmware_gyro_peak_y_urads": 2002209,
+        "firmware_gyro_peak_z_urads": 726767,
+        "firmware_gyro_angle_x_internal": 90,
+        "firmware_linear_impact_umps2": 9418392,
+        "sample_count": 104
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-01-unknown-1787969368549",
+      "expected": "unknown",
+      "predicted": "swipe_side",
+      "confidence_q8": 36,
+      "scores": {
+        "punch_forward": 52,
+        "flick_up": 107,
+        "swipe_side": 125,
+        "wrist_roll": -8
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 1283445,
+        "firmware_accel_peak_y_umps2": 3024125,
+        "firmware_accel_peak_z_umps2": 3147935,
+        "firmware_gyro_peak_x_urads": 1045626,
+        "firmware_gyro_peak_y_urads": 1474892,
+        "firmware_gyro_peak_z_urads": 292344,
+        "firmware_gyro_angle_x_internal": 82,
+        "firmware_linear_impact_umps2": 4443828,
+        "sample_count": 92
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-01-unknown-1787969371819",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 51,
+      "scores": {
+        "punch_forward": 253,
+        "flick_up": 317,
+        "swipe_side": 85,
+        "wrist_roll": -22
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 5358109,
+        "firmware_accel_peak_y_umps2": 3041287,
+        "firmware_accel_peak_z_umps2": 9980718,
+        "firmware_gyro_peak_x_urads": 691621,
+        "firmware_gyro_peak_y_urads": 1834705,
+        "firmware_gyro_peak_z_urads": 470916,
+        "firmware_gyro_angle_x_internal": 36,
+        "firmware_linear_impact_umps2": 11729172,
+        "sample_count": 96
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-01-unknown-1787969375617",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 128,
+      "scores": {
+        "punch_forward": 53,
+        "flick_up": 107,
+        "swipe_side": -10,
+        "wrist_roll": -6
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 1338608,
+        "firmware_accel_peak_y_umps2": 947567,
+        "firmware_accel_peak_z_umps2": 3143030,
+        "firmware_gyro_peak_x_urads": 623106,
+        "firmware_gyro_peak_y_urads": 1460709,
+        "firmware_gyro_peak_z_urads": 361577,
+        "firmware_gyro_angle_x_internal": 51,
+        "firmware_linear_impact_umps2": 3256587,
+        "sample_count": 129
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-01-unknown-1787969377679",
+      "expected": "unknown",
+      "predicted": "unknown",
+      "confidence_q8": 0,
+      "scores": {
+        "punch_forward": 309,
+        "flick_up": 315,
+        "swipe_side": 75,
+        "wrist_roll": -24
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 6971302,
+        "firmware_accel_peak_y_umps2": 3163871,
+        "firmware_accel_peak_z_umps2": 9816457,
+        "firmware_gyro_peak_x_urads": 815197,
+        "firmware_gyro_peak_y_urads": 641450,
+        "firmware_gyro_peak_z_urads": 401218,
+        "firmware_gyro_angle_x_internal": 45,
+        "firmware_linear_impact_umps2": 12079585,
+        "sample_count": 102
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-01-unknown-1787969379904",
+      "expected": "unknown",
+      "predicted": "unknown",
+      "confidence_q8": 0,
+      "scores": {
+        "punch_forward": 153,
+        "flick_up": 39,
+        "swipe_side": 150,
+        "wrist_roll": -12
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 3345293,
+        "firmware_accel_peak_y_umps2": 4933970,
+        "firmware_accel_peak_z_umps2": 1863264,
+        "firmware_gyro_peak_x_urads": 1085136,
+        "firmware_gyro_peak_y_urads": 2238812,
+        "firmware_gyro_peak_z_urads": 394508,
+        "firmware_gyro_angle_x_internal": 90,
+        "firmware_linear_impact_umps2": 6070545,
+        "sample_count": 102
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-01-unknown-1787969382721",
+      "expected": "unknown",
+      "predicted": "punch_forward",
+      "confidence_q8": 179,
+      "scores": {
+        "punch_forward": 455,
+        "flick_up": 37,
+        "swipe_side": 135,
+        "wrist_roll": -22
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 9546774,
+        "firmware_accel_peak_y_umps2": 5500304,
+        "firmware_accel_peak_z_umps2": 1125314,
+        "firmware_gyro_peak_x_urads": 730675,
+        "firmware_gyro_peak_y_urads": 1569217,
+        "firmware_gyro_peak_z_urads": 254789,
+        "firmware_gyro_angle_x_internal": 41,
+        "firmware_linear_impact_umps2": 11075223,
+        "sample_count": 99
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-01-unknown-1787969386307",
+      "expected": "unknown",
+      "predicted": "punch_forward",
+      "confidence_q8": 53,
+      "scores": {
+        "punch_forward": 403,
+        "flick_up": 319,
+        "swipe_side": -35,
+        "wrist_roll": -26
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 8385912,
+        "firmware_accel_peak_y_umps2": 1564160,
+        "firmware_accel_peak_z_umps2": 9996654,
+        "firmware_gyro_peak_x_urads": 864797,
+        "firmware_gyro_peak_y_urads": 2018545,
+        "firmware_gyro_peak_z_urads": 495139,
+        "firmware_gyro_angle_x_internal": 55,
+        "firmware_linear_impact_umps2": 13049244,
+        "sample_count": 94
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-01-unknown-1787969387850",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 18,
+      "scores": {
+        "punch_forward": 52,
+        "flick_up": 280,
+        "swipe_side": 260,
+        "wrist_roll": -20
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 1292027,
+        "firmware_accel_peak_y_umps2": 6885495,
+        "firmware_accel_peak_z_umps2": 8508495,
+        "firmware_gyro_peak_x_urads": 341830,
+        "firmware_gyro_peak_y_urads": 937346,
+        "firmware_gyro_peak_z_urads": 116259,
+        "firmware_gyro_angle_x_internal": 9,
+        "firmware_linear_impact_umps2": 10947700,
+        "sample_count": 38
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-02-unknown-1787969434292",
+      "expected": "unknown",
+      "predicted": "punch_forward",
+      "confidence_q8": 81,
+      "scores": {
+        "punch_forward": 206,
+        "flick_up": 74,
+        "swipe_side": 140,
+        "wrist_roll": -8
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4615255,
+        "firmware_accel_peak_y_umps2": 4346797,
+        "firmware_accel_peak_z_umps2": 2725023,
+        "firmware_gyro_peak_x_urads": 768758,
+        "firmware_gyro_peak_y_urads": 2203476,
+        "firmware_gyro_peak_z_urads": 855618,
+        "firmware_gyro_angle_x_internal": 77,
+        "firmware_linear_impact_umps2": 4788189,
+        "sample_count": 80
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-02-unknown-1787969436703",
+      "expected": "unknown",
+      "predicted": "punch_forward",
+      "confidence_q8": 44,
+      "scores": {
+        "punch_forward": 351,
+        "flick_up": 247,
+        "swipe_side": 290,
+        "wrist_roll": -22
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 7118402,
+        "firmware_accel_peak_y_umps2": 8832114,
+        "firmware_accel_peak_z_umps2": 7282663,
+        "firmware_gyro_peak_x_urads": 491708,
+        "firmware_gyro_peak_y_urads": 1849386,
+        "firmware_gyro_peak_z_urads": 1506777,
+        "firmware_gyro_angle_x_internal": 19,
+        "firmware_linear_impact_umps2": 11457588,
+        "sample_count": 34
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-02-unknown-1787969438536",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 21,
+      "scores": {
+        "punch_forward": 100,
+        "flick_up": 175,
+        "swipe_side": 160,
+        "wrist_roll": -12
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 2088817,
+        "firmware_accel_peak_y_umps2": 4471833,
+        "firmware_accel_peak_z_umps2": 5193847,
+        "firmware_gyro_peak_x_urads": 269768,
+        "firmware_gyro_peak_y_urads": 944570,
+        "firmware_gyro_peak_z_urads": 837278,
+        "firmware_gyro_angle_x_internal": 13,
+        "firmware_linear_impact_umps2": 6863833,
+        "sample_count": 32
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-02-unknown-1787969441474",
+      "expected": "unknown",
+      "predicted": "punch_forward",
+      "confidence_q8": 6,
+      "scores": {
+        "punch_forward": 505,
+        "flick_up": 492,
+        "swipe_side": 350,
+        "wrist_roll": -30
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 10564213,
+        "firmware_accel_peak_y_umps2": 10960157,
+        "firmware_accel_peak_z_umps2": 14522423,
+        "firmware_gyro_peak_x_urads": 306586,
+        "firmware_gyro_peak_y_urads": 1577463,
+        "firmware_gyro_peak_z_urads": 665233,
+        "firmware_gyro_angle_x_internal": 9,
+        "firmware_linear_impact_umps2": 15753399,
+        "sample_count": 67
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-02-unknown-1787969443254",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 128,
+      "scores": {
+        "punch_forward": 456,
+        "flick_up": 916,
+        "swipe_side": 225,
+        "wrist_roll": -54
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 9695099,
+        "firmware_accel_peak_y_umps2": 7728865,
+        "firmware_accel_peak_z_umps2": 26779509,
+        "firmware_gyro_peak_x_urads": 2507706,
+        "firmware_gyro_peak_y_urads": 3021701,
+        "firmware_gyro_peak_z_urads": 1588901,
+        "firmware_gyro_angle_x_internal": 424,
+        "firmware_linear_impact_umps2": 27097670,
+        "sample_count": 88
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-02-unknown-1787969446923",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 112,
+      "scores": {
+        "punch_forward": 100,
+        "flick_up": 179,
+        "swipe_side": 25,
+        "wrist_roll": -10
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 2034880,
+        "firmware_accel_peak_y_umps2": 1885328,
+        "firmware_accel_peak_z_umps2": 5168104,
+        "firmware_gyro_peak_x_urads": 565630,
+        "firmware_gyro_peak_y_urads": 2139880,
+        "firmware_gyro_peak_z_urads": 492016,
+        "firmware_gyro_angle_x_internal": 40,
+        "firmware_linear_impact_umps2": 5645818,
+        "sample_count": 105
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-02-unknown-1787969449128",
+      "expected": "unknown",
+      "predicted": "unknown",
+      "confidence_q8": 0,
+      "scores": {
+        "punch_forward": 202,
+        "flick_up": 212,
+        "swipe_side": 95,
+        "wrist_roll": -14
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4296538,
+        "firmware_accel_peak_y_umps2": 3005737,
+        "firmware_accel_peak_z_umps2": 6040896,
+        "firmware_gyro_peak_x_urads": 662157,
+        "firmware_gyro_peak_y_urads": 1756767,
+        "firmware_gyro_peak_z_urads": 586090,
+        "firmware_gyro_angle_x_internal": 74,
+        "firmware_linear_impact_umps2": 7369464,
+        "sample_count": 85
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-02-unknown-1787969450497",
+      "expected": "unknown",
+      "predicted": "unknown",
+      "confidence_q8": 0,
+      "scores": {
+        "punch_forward": 108,
+        "flick_up": 37,
+        "swipe_side": 115,
+        "wrist_roll": -6
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 2816959,
+        "firmware_accel_peak_y_umps2": 3342841,
+        "firmware_accel_peak_z_umps2": 1743132,
+        "firmware_gyro_peak_x_urads": 405904,
+        "firmware_gyro_peak_y_urads": 1431778,
+        "firmware_gyro_peak_z_urads": 606835,
+        "firmware_gyro_angle_x_internal": 23,
+        "firmware_linear_impact_umps2": 3777213,
+        "sample_count": 61
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-02-unknown-1787969452224",
+      "expected": "unknown",
+      "predicted": "swipe_side",
+      "confidence_q8": 29,
+      "scores": {
+        "punch_forward": 509,
+        "flick_up": 496,
+        "swipe_side": 575,
+        "wrist_roll": -34
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 10965060,
+        "firmware_accel_peak_y_umps2": 15521476,
+        "firmware_accel_peak_z_umps2": 14975980,
+        "firmware_gyro_peak_x_urads": 2313011,
+        "firmware_gyro_peak_y_urads": 3237843,
+        "firmware_gyro_peak_z_urads": 1216825,
+        "firmware_gyro_angle_x_internal": 281,
+        "firmware_linear_impact_umps2": 17440580,
+        "sample_count": 63
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-02-unknown-1787969454406",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 66,
+      "scores": {
+        "punch_forward": 208,
+        "flick_up": 282,
+        "swipe_side": 185,
+        "wrist_roll": -20
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4851840,
+        "firmware_accel_peak_y_umps2": 5845989,
+        "firmware_accel_peak_z_umps2": 8624948,
+        "firmware_gyro_peak_x_urads": 1085822,
+        "firmware_gyro_peak_y_urads": 1815469,
+        "firmware_gyro_peak_z_urads": 442589,
+        "firmware_gyro_angle_x_internal": 164,
+        "firmware_linear_impact_umps2": 10211310,
+        "sample_count": 89
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969526756",
+      "expected": "unknown",
+      "predicted": "swipe_side",
+      "confidence_q8": 23,
+      "scores": {
+        "punch_forward": 259,
+        "flick_up": 282,
+        "swipe_side": 310,
+        "wrist_roll": -18
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 5983283,
+        "firmware_accel_peak_y_umps2": 8452106,
+        "firmware_accel_peak_z_umps2": 8059840,
+        "firmware_gyro_peak_x_urads": 1326245,
+        "firmware_gyro_peak_y_urads": 1939048,
+        "firmware_gyro_peak_z_urads": 597943,
+        "firmware_gyro_angle_x_internal": 230,
+        "firmware_linear_impact_umps2": 9741670,
+        "sample_count": 90
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969528205",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 42,
+      "scores": {
+        "punch_forward": 358,
+        "flick_up": 430,
+        "swipe_side": 290,
+        "wrist_roll": -28
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 7871063,
+        "firmware_accel_peak_y_umps2": 8638432,
+        "firmware_accel_peak_z_umps2": 12629739,
+        "firmware_gyro_peak_x_urads": 1730996,
+        "firmware_gyro_peak_y_urads": 5003580,
+        "firmware_gyro_peak_z_urads": 1272550,
+        "firmware_gyro_angle_x_internal": 151,
+        "firmware_linear_impact_umps2": 14363846,
+        "sample_count": 56
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969532750",
+      "expected": "unknown",
+      "predicted": "unknown",
+      "confidence_q8": 0,
+      "scores": {
+        "punch_forward": 255,
+        "flick_up": 247,
+        "swipe_side": 130,
+        "wrist_roll": -18
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 5575081,
+        "firmware_accel_peak_y_umps2": 4902099,
+        "firmware_accel_peak_z_umps2": 7793834,
+        "firmware_gyro_peak_x_urads": 2445280,
+        "firmware_gyro_peak_y_urads": 1942223,
+        "firmware_gyro_peak_z_urads": 1144134,
+        "firmware_gyro_angle_x_internal": 319,
+        "firmware_linear_impact_umps2": 9570491,
+        "sample_count": 66
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969534014",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 71,
+      "scores": {
+        "punch_forward": 405,
+        "flick_up": 562,
+        "swipe_side": 100,
+        "wrist_roll": -34
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 8515850,
+        "firmware_accel_peak_y_umps2": 4432605,
+        "firmware_accel_peak_z_umps2": 16424912,
+        "firmware_gyro_peak_x_urads": 2122354,
+        "firmware_gyro_peak_y_urads": 1520802,
+        "firmware_gyro_peak_z_urads": 1005840,
+        "firmware_gyro_angle_x_internal": 334,
+        "firmware_linear_impact_umps2": 17154831,
+        "sample_count": 51
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969535410",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 127,
+      "scores": {
+        "punch_forward": 204,
+        "flick_up": 912,
+        "swipe_side": 455,
+        "wrist_roll": -56
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4406864,
+        "firmware_accel_peak_y_umps2": 11627009,
+        "firmware_accel_peak_z_umps2": 26232789,
+        "firmware_gyro_peak_x_urads": 1028080,
+        "firmware_gyro_peak_y_urads": 1628318,
+        "firmware_gyro_peak_z_urads": 1027623,
+        "firmware_gyro_angle_x_internal": 86,
+        "firmware_linear_impact_umps2": 28916867,
+        "sample_count": 46
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969536702",
+      "expected": "unknown",
+      "predicted": "punch_forward",
+      "confidence_q8": 49,
+      "scores": {
+        "punch_forward": 655,
+        "flick_up": 527,
+        "swipe_side": 95,
+        "wrist_roll": -40
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 13527049,
+        "firmware_accel_peak_y_umps2": 5336044,
+        "firmware_accel_peak_z_umps2": 15012755,
+        "firmware_gyro_peak_x_urads": 1924366,
+        "firmware_gyro_peak_y_urads": 1334741,
+        "firmware_gyro_peak_z_urads": 735262,
+        "firmware_gyro_angle_x_internal": 204,
+        "firmware_linear_impact_umps2": 20900651,
+        "sample_count": 47
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969538262",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 81,
+      "scores": {
+        "punch_forward": 359,
+        "flick_up": 527,
+        "swipe_side": 245,
+        "wrist_roll": -32
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 7926225,
+        "firmware_accel_peak_y_umps2": 7334148,
+        "firmware_accel_peak_z_umps2": 15248115,
+        "firmware_gyro_peak_x_urads": 2335559,
+        "firmware_gyro_peak_y_urads": 1489273,
+        "firmware_gyro_peak_z_urads": 1349414,
+        "firmware_gyro_angle_x_internal": 337,
+        "firmware_linear_impact_umps2": 16187379,
+        "sample_count": 62
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969540924",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 115,
+      "scores": {
+        "punch_forward": 101,
+        "flick_up": 457,
+        "swipe_side": 250,
+        "wrist_roll": -30
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 2102300,
+        "firmware_accel_peak_y_umps2": 6039671,
+        "firmware_accel_peak_z_umps2": 13967121,
+        "firmware_gyro_peak_x_urads": 2014534,
+        "firmware_gyro_peak_y_urads": 1333812,
+        "firmware_gyro_peak_z_urads": 492059,
+        "firmware_gyro_angle_x_internal": 149,
+        "firmware_linear_impact_umps2": 15361567,
+        "sample_count": 34
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969550900",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 53,
+      "scores": {
+        "punch_forward": 307,
+        "flick_up": 389,
+        "swipe_side": 165,
+        "wrist_roll": -26
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 6702845,
+        "firmware_accel_peak_y_umps2": 5082296,
+        "firmware_accel_peak_z_umps2": 11752043,
+        "firmware_gyro_peak_x_urads": 2656402,
+        "firmware_gyro_peak_y_urads": 2515817,
+        "firmware_gyro_peak_z_urads": 1997077,
+        "firmware_gyro_angle_x_internal": 291,
+        "firmware_linear_impact_umps2": 13779914,
+        "sample_count": 67
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969552771",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 89,
+      "scores": {
+        "punch_forward": 209,
+        "flick_up": 564,
+        "swipe_side": 365,
+        "wrist_roll": -38
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4998941,
+        "firmware_accel_peak_y_umps2": 9505096,
+        "firmware_accel_peak_z_umps2": 16426139,
+        "firmware_gyro_peak_x_urads": 2347559,
+        "firmware_gyro_peak_y_urads": 2373780,
+        "firmware_gyro_peak_z_urads": 1195696,
+        "firmware_gyro_angle_x_internal": 189,
+        "firmware_linear_impact_umps2": 19005264,
+        "sample_count": 31
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969553987",
+      "expected": "unknown",
+      "predicted": "punch_forward",
+      "confidence_q8": 76,
+      "scores": {
+        "punch_forward": 303,
+        "flick_up": 212,
+        "swipe_side": 165,
+        "wrist_roll": -16
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 6321612,
+        "firmware_accel_peak_y_umps2": 5009971,
+        "firmware_accel_peak_z_umps2": 6934527,
+        "firmware_gyro_peak_x_urads": 424896,
+        "firmware_gyro_peak_y_urads": 1599145,
+        "firmware_gyro_peak_z_urads": 1065552,
+        "firmware_gyro_angle_x_internal": 15,
+        "firmware_linear_impact_umps2": 8858074,
+        "sample_count": 49
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969555840",
+      "expected": "unknown",
+      "predicted": "punch_forward",
+      "confidence_q8": 30,
+      "scores": {
+        "punch_forward": 203,
+        "flick_up": 179,
+        "swipe_side": 140,
+        "wrist_roll": -12
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 4321055,
+        "firmware_accel_peak_y_umps2": 4008467,
+        "firmware_accel_peak_z_umps2": 5115394,
+        "firmware_gyro_peak_x_urads": 846231,
+        "firmware_gyro_peak_y_urads": 2330716,
+        "firmware_gyro_peak_z_urads": 771448,
+        "firmware_gyro_angle_x_internal": 86,
+        "firmware_linear_impact_umps2": 6574450,
+        "sample_count": 58
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969557487",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 126,
+      "scores": {
+        "punch_forward": 355,
+        "flick_up": 704,
+        "swipe_side": 110,
+        "wrist_roll": -44
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 7585444,
+        "firmware_accel_peak_y_umps2": 4055049,
+        "firmware_accel_peak_z_umps2": 20928616,
+        "firmware_gyro_peak_x_urads": 1993257,
+        "firmware_gyro_peak_y_urads": 2165413,
+        "firmware_gyro_peak_z_urads": 495758,
+        "firmware_gyro_angle_x_internal": 217,
+        "firmware_linear_impact_umps2": 22520193,
+        "sample_count": 74
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969558890",
+      "expected": "unknown",
+      "predicted": "punch_forward",
+      "confidence_q8": 47,
+      "scores": {
+        "punch_forward": 400,
+        "flick_up": 214,
+        "swipe_side": 325,
+        "wrist_roll": -24
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 8070873,
+        "firmware_accel_peak_y_umps2": 9941491,
+        "firmware_accel_peak_z_umps2": 6879365,
+        "firmware_gyro_peak_x_urads": 1002954,
+        "firmware_gyro_peak_y_urads": 2261759,
+        "firmware_gyro_peak_z_urads": 1675485,
+        "firmware_gyro_angle_x_internal": 98,
+        "firmware_linear_impact_umps2": 12080762,
+        "sample_count": 64
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969560076",
+      "expected": "unknown",
+      "predicted": "punch_forward",
+      "confidence_q8": 104,
+      "scores": {
+        "punch_forward": 359,
+        "flick_up": 212,
+        "swipe_side": 65,
+        "wrist_roll": -16
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 7901708,
+        "firmware_accel_peak_y_umps2": 3051093,
+        "firmware_accel_peak_z_umps2": 6076445,
+        "firmware_gyro_peak_x_urads": 1538952,
+        "firmware_gyro_peak_y_urads": 1032873,
+        "firmware_gyro_peak_z_urads": 1734643,
+        "firmware_gyro_angle_x_internal": 108,
+        "firmware_linear_impact_umps2": 8542843,
+        "sample_count": 42
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969562054",
+      "expected": "unknown",
+      "predicted": "punch_forward",
+      "confidence_q8": 92,
+      "scores": {
+        "punch_forward": 609,
+        "flick_up": 389,
+        "swipe_side": 105,
+        "wrist_roll": -28
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 12923939,
+        "firmware_accel_peak_y_umps2": 5271075,
+        "firmware_accel_peak_z_umps2": 11793722,
+        "firmware_gyro_peak_x_urads": 1742515,
+        "firmware_gyro_peak_y_urads": 2456242,
+        "firmware_gyro_peak_z_urads": 973802,
+        "firmware_gyro_angle_x_internal": 265,
+        "firmware_linear_impact_umps2": 14967038,
+        "sample_count": 89
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969564475",
+      "expected": "unknown",
+      "predicted": "flick_up",
+      "confidence_q8": 58,
+      "scores": {
+        "punch_forward": 300,
+        "flick_up": 389,
+        "swipe_side": 120,
+        "wrist_roll": -24
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 6092381,
+        "firmware_accel_peak_y_umps2": 4198472,
+        "firmware_accel_peak_z_umps2": 11802303,
+        "firmware_gyro_peak_x_urads": 1168443,
+        "firmware_gyro_peak_y_urads": 2647725,
+        "firmware_gyro_peak_z_urads": 720058,
+        "firmware_gyro_angle_x_internal": 118,
+        "firmware_linear_impact_umps2": 12852198,
+        "sample_count": 69
+      }
+    },
+    {
+      "trial_id": "P01-UNKNOWN-NO-ACTION-03-unknown-1787969566366",
+      "expected": "unknown",
+      "predicted": "punch_forward",
+      "confidence_q8": 39,
+      "scores": {
+        "punch_forward": 251,
+        "flick_up": 212,
+        "swipe_side": 130,
+        "wrist_roll": -16
+      },
+      "features": {
+        "firmware_accel_peak_x_umps2": 5175460,
+        "firmware_accel_peak_y_umps2": 4546608,
+        "firmware_accel_peak_z_umps2": 6837687,
+        "firmware_gyro_peak_x_urads": 2057137,
+        "firmware_gyro_peak_y_urads": 1352788,
+        "firmware_gyro_peak_z_urads": 1479036,
+        "firmware_gyro_angle_x_internal": 324,
+        "firmware_linear_impact_umps2": 8345071,
+        "sample_count": 77
+      }
+    }
+  ]
+}

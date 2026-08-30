@@ -1,0 +1,29 @@
+{
+  "gesture_profile_version": 1,
+  "status": "deployed_heuristic",
+  "classifier": "firmware_heuristic_v1",
+  "source": "firmware/flow-ring/src/gesture_engine.c",
+  "sample_rate_hz": 208,
+  "accel_range_g": 4,
+  "gyro_range_dps": 1000,
+  "board_orientation": "x=ring_longitudinal,y=ring_lateral,z=touch_face_normal",
+  "baseline_samples": 8,
+  "minimum_samples": 20,
+  "maximum_samples": 256,
+  "minimum_score": 80,
+  "minimum_margin": 12,
+  "score_parameters": {
+    "punch_accel_x_coarse": 40,
+    "flick_accel_z": 35,
+    "flick_gyro_y": 2,
+    "swipe_accel_y": 45,
+    "swipe_accel_x_penalty": 10,
+    "roll_gyro_angle_x": 8,
+    "roll_impact_penalty": 2
+  },
+  "notes": [
+    "This profile mirrors the deployed integer heuristic; it is not Gate 2 acceptance evidence.",
+    "Replay is subject to the mg/mdps rounding already present in captured CSV files.",
+    "gesture_profile_v2.json remains an offline nearest-centroid candidate and is not deployed."
+  ]
+}

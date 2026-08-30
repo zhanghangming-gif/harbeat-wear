@@ -1,0 +1,44 @@
+{
+  "gesture_profile_version": 1,
+  "status": "untuned",
+  "sample_rate_hz": 208,
+  "accel_range_g": 4,
+  "gyro_range_dps": 1000,
+  "board_orientation": "x=ring_longitudinal,y=ring_lateral,z=touch_face_normal",
+  "baseline_samples": 8,
+  "minimum_samples": 20,
+  "low_pass_alpha": 0.25,
+  "minimum_margin": 30,
+  "rules": {
+    "wrist_roll": {
+      "threshold": 150,
+      "terms": [
+        {"feature": "gyro_angle_x", "low": 35, "high": 120, "weight": 1.0},
+        {"feature": "linear_impact", "low": 700, "high": 1800, "weight": -0.7}
+      ]
+    },
+    "punch_forward": {
+      "threshold": 150,
+      "terms": [
+        {"feature": "accel_peak_x", "low": 500, "high": 1800, "weight": 1.0},
+        {"feature": "gyro_angle_x", "low": 30, "high": 100, "weight": -0.5}
+      ]
+    },
+    "flick_up": {
+      "threshold": 150,
+      "terms": [
+        {"feature": "accel_peak_z", "low": 350, "high": 1400, "weight": 0.7},
+        {"feature": "gyro_peak_y", "low": 80000, "high": 400000, "weight": 0.7},
+        {"feature": "accel_energy_y", "low": 120000, "high": 600000, "weight": -0.4}
+      ]
+    },
+    "swipe_side": {
+      "threshold": 150,
+      "terms": [
+        {"feature": "accel_peak_y", "low": 450, "high": 1600, "weight": 1.0},
+        {"feature": "accel_peak_x", "low": 600, "high": 1800, "weight": -0.4},
+        {"feature": "gyro_angle_x", "low": 35, "high": 110, "weight": -0.4}
+      ]
+    }
+  }
+}

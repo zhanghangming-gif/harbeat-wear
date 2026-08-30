@@ -1,0 +1,32 @@
+mainmenu "Flow Ring"
+
+config FLOW_RING_DEVELOPMENT
+	bool "Flow Ring development features"
+	default n
+
+config FLOW_RING_GESTURE_SIMULATION
+	bool "Inject a gesture after entering ARMED"
+	depends on FLOW_RING_DEVELOPMENT
+	default n
+	help
+	  Injects a fixed punch_forward event for Gate 1B transport testing.
+	  This is not a gesture classifier and must not be enabled in production.
+
+config FLOW_RING_USB_BRIDGE
+	bool "Use USB serial bridge for Gate 3"
+	depends on FLOW_RING_DEVELOPMENT
+	default n
+	help
+	  Allows the Gate 3 state machine to run without a BLE connection and
+	  emits a machine-readable gesture event on the console UART.
+
+config FLOW_RING_RAW_IMU_CAPTURE
+	bool "Capture touch-gated raw IMU windows over UART"
+	depends on FLOW_RING_DEVELOPMENT
+	default n
+	help
+	  Buffers up to 256 IMU frames while touch is active and emits a
+	  machine-readable block over UART after release. Intended only for
+	  Gate 2 dataset collection.
+
+source "Kconfig.zephyr"

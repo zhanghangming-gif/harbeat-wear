@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "serial_port": "/dev/ttyACM0",
+  "baud_rate": 115200,
+  "reconnect_seconds": 1.0,
+  "waiting_log_seconds": 30.0,
+  "ack_repetitions": 3,
+  "dedupe_cache_size": 128,
+  "audio_socket": "/tmp/cypher-audio.sock",
+  "audio_timeout_seconds": 0.25,
+  "control_socket": "/run/cypher/ring-gateway.sock",
+  "state_path": "/home/cat/cypher/config/ring.json",
+  "banks": {
+    "performance": {
+      "punch_forward": "snare_impact",
+      "flick_up": "air_horn",
+      "swipe_side": "beat_stutter",
+      "wrist_roll": "bass_drop"
+    },
+    "dj": {
+      "punch_forward": "bass_drop",
+      "flick_up": "whoosh",
+      "swipe_side": "scratch",
+      "wrist_roll": "spinback"
+    }
+  }
+}

@@ -1,17 +1,47 @@
 # Flow Ring V0.1
 
-Flow Ring 使用 Seeed Studio XIAO nRF54L15 Sense 验证舞蹈手势音效触发。
+Flow Ring uses a Seeed Studio XIAO nRF54L15 Sense to classify four
+button-bounded dance gestures locally and send the result to an RK3588 audio
+gateway.
 
-## 当前阶段
+## Current state
 
-- 主控：nRF54L15；
-- IMU：板载 LSM6DS3TR-C；
-- 固件：nRF Connect SDK 3.4.0 / Zephyr；
-- 构建目标：`xiao_nrf54l15/nrf54l15/cpuapp`；
-- 触摸：当前用 USER 按键模拟，预留外置电容触摸；
-- 反馈：当前用 LED 模拟，预留 DRV2605L 和 LRA；
-- 主开发系统：Windows 11 x64。
+- NCS 3.4.0 / Zephyr firmware for `xiao_nrf54l15/nrf54l15/cpuapp`.
+- LSM6DS3TR-C sampling at approximately 208 Hz.
+- Profile v4 Q10 directional multi-prototype classifier.
+- 198-trial held-out result: 93.4% overall; all gesture recalls above 91%;
+  unknown rejection 89.6%, still below the 98% strict Gate 2 target.
+- USB staging loop demonstrated on RK for all four gestures.
+- Formal BLE validation pending until the RK Bluetooth adapter arrives.
 
-完整功能、协议、引脚、测试和开发流程见 [V0.1 设计文档](docs/2026-08-28-flow-ring-xiao-nrf54l15-v0.1-design.md)。
+USER button and board LED currently stand in for touch and haptic hardware.
+The USB audio loop must run on the RK, never on the Windows build computer.
 
-当前目录先保存已经批准的设计，固件代码按实施计划逐步加入。
+## Layout
+
+```text
+boards/             build overlays and extra configurations
+include/, src/      ring firmware
+tests/              Zephyr suites and Linux host replay gate
+tools/ring-data/    collection, training, replay, and tuning tools
+data/ring-gestures/ captured P01 tuning/validation data
+profiles/           classifier profiles v1-v4
+docs/test-results/  Gate reports and machine-readable replay results
+```
+
+The complete status and next actions are in
+[PROJECT-HANDOFF-2026-08-29.md](docs/PROJECT-HANDOFF-2026-08-29.md). The
+approved hardware and protocol requirements remain in the design documents in
+`docs/`.
+
+## Host test
+
+On Linux with Python 3.12:
+
+```sh
+tests/host/run.sh
+```
+
+This compiles the Python utilities and replays the independent validation
+dataset in floating-point and Q10 modes. Hardware Zephyr suites and RK physical
+tests are documented separately; CI does not pretend to execute them.

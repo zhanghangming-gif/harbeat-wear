@@ -1,0 +1,8 @@
+tests:
+  flow_ring.ring_protocol:
+    platform_allow:
+      - native_sim
+      - qemu_cortex_m3
+    tags:
+      - flow_ring
+      - cbor

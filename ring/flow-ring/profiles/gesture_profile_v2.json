@@ -1,0 +1,196 @@
+{
+  "gesture_profile_version": 1,
+  "status": "tuning_candidate",
+  "sample_rate_hz": 208,
+  "accel_range_g": 4,
+  "gyro_range_dps": 1000,
+  "board_orientation": "x=ring_longitudinal,y=ring_lateral,z=touch_face_normal",
+  "baseline_samples": 8,
+  "minimum_samples": 20,
+  "low_pass_alpha": 0.25,
+  "minimum_margin": 30,
+  "rules": {
+    "wrist_roll": {
+      "threshold": 150,
+      "terms": [
+        {
+          "feature": "gyro_angle_x",
+          "low": 35,
+          "high": 120,
+          "weight": 1.0
+        },
+        {
+          "feature": "linear_impact",
+          "low": 700,
+          "high": 1800,
+          "weight": -0.7
+        }
+      ]
+    },
+    "punch_forward": {
+      "threshold": 150,
+      "terms": [
+        {
+          "feature": "accel_peak_x",
+          "low": 500,
+          "high": 1800,
+          "weight": 1.0
+        },
+        {
+          "feature": "gyro_angle_x",
+          "low": 30,
+          "high": 100,
+          "weight": -0.5
+        }
+      ]
+    },
+    "flick_up": {
+      "threshold": 150,
+      "terms": [
+        {
+          "feature": "accel_peak_z",
+          "low": 350,
+          "high": 1400,
+          "weight": 0.7
+        },
+        {
+          "feature": "gyro_peak_y",
+          "low": 80000,
+          "high": 400000,
+          "weight": 0.7
+        },
+        {
+          "feature": "accel_energy_y",
+          "low": 120000,
+          "high": 600000,
+          "weight": -0.4
+        }
+      ]
+    },
+    "swipe_side": {
+      "threshold": 150,
+      "terms": [
+        {
+          "feature": "accel_peak_y",
+          "low": 450,
+          "high": 1600,
+          "weight": 1.0
+        },
+        {
+          "feature": "accel_peak_x",
+          "low": 600,
+          "high": 1800,
+          "weight": -0.4
+        },
+        {
+          "feature": "gyro_angle_x",
+          "low": 35,
+          "high": 110,
+          "weight": -0.4
+        }
+      ]
+    }
+  },
+  "classifier": "nearest_centroid",
+  "classifier_features": [
+    "accel_peak_x",
+    "accel_peak_y",
+    "accel_peak_z",
+    "accel_energy_x",
+    "accel_energy_y",
+    "accel_energy_z",
+    "gyro_peak_x",
+    "gyro_peak_y",
+    "gyro_peak_z",
+    "gyro_angle_x",
+    "gyro_angle_y",
+    "gyro_angle_z",
+    "linear_impact",
+    "total_accel_energy"
+  ],
+  "scales": {
+    "accel_peak_x": 498.0475282545536,
+    "accel_peak_y": 272.5404718592199,
+    "accel_peak_z": 1155.113589093051,
+    "accel_energy_x": 219812.53800458074,
+    "accel_energy_y": 65645.5484388547,
+    "accel_energy_z": 784173.3375468762,
+    "gyro_peak_x": 56641.40076663383,
+    "gyro_peak_y": 46993.99511886455,
+    "gyro_peak_z": 45236.99993435165,
+    "gyro_angle_x": 17.530462179342678,
+    "gyro_angle_y": 16.723872900177046,
+    "gyro_angle_z": 12.703226958637826,
+    "linear_impact": 1060.5186280360706,
+    "total_accel_energy": 890395.1391904332
+  },
+  "centroids": {
+    "punch_forward": [
+      181.50171862290466,
+      399.92480561720583,
+      242.41276654107466,
+      5944.659906904955,
+      44025.09579745554,
+      6434.460562029384,
+      39498.271984611114,
+      64933.46966570997,
+      68058.5410321267,
+      9.489840826763924,
+      13.652305773372657,
+      20.741910399789855,
+      455.7372599154743,
+      56404.216266389885
+    ],
+    "flick_up": [
+      894.6435369712699,
+      807.7007129000657,
+      2566.6568653151535,
+      183989.82630861778,
+      138043.61294956077,
+      1539808.0325280533,
+      147823.77711787017,
+      96786.83551403935,
+      75274.97922861372,
+      43.48455943682834,
+      15.946705982356152,
+      13.719710295907586,
+      2732.9468016040573,
+      1861841.471786232
+    ],
+    "swipe_side": [
+      1136.9688319446225,
+      381.7982025518107,
+      407.9842945622459,
+      397464.3824627672,
+      42640.14512838496,
+      28316.84222952444,
+      41992.429238561956,
+      55871.64519611969,
+      130987.65096841316,
+      8.97603800843583,
+      10.077236797903636,
+      35.58756148228392,
+      1190.2561239187914,
+      468421.36982067657
+    ],
+    "wrist_roll": [
+      1007.9548787124637,
+      452.57949255550295,
+      2371.3294016142377,
+      235455.77151311326,
+      56229.468840514935,
+      1212090.6887487401,
+      142581.0856386653,
+      150182.19906037807,
+      129086.1323162211,
+      31.69621295932581,
+      46.33519583900864,
+      21.445779334590668,
+      2435.0585027494412,
+      1503775.9291023684
+    ]
+  },
+  "max_distance": 4.690145412677708,
+  "distance_margin": 0.0,
+  "training_trials": 282
+}

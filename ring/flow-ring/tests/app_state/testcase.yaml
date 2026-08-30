@@ -1,0 +1,8 @@
+tests:
+  flow_ring.app_state:
+    platform_allow:
+      - native_sim
+      - qemu_cortex_m3
+    tags:
+      - flow_ring
+      - state_machine

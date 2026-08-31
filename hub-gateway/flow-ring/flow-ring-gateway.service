@@ -1,16 +1,21 @@
 [Unit]
 Description=Flow Ring BLE Gateway
-After=bluetooth.target network-online.target
-Wants=bluetooth.target network-online.target
+After=bluetooth.target cypher-audio-engine.service
+Wants=bluetooth.target cypher-audio-engine.service
+Conflicts=flow-ring-usb-gateway.service
 
 [Service]
 Type=simple
-WorkingDirectory=/opt/flow-ring-gateway
-ExecStart=/usr/bin/python3 /opt/flow-ring-gateway/flow_ring_gateway.py
+User=cat
+Group=cat
+SupplementaryGroups=bluetooth
+WorkingDirectory=/home/cat/flow-ring-gateway
+RuntimeDirectory=cypher
+RuntimeDirectoryMode=0770
+RuntimeDirectoryPreserve=yes
+ExecStart=/home/cat/flow-ring-gateway/.venv/bin/python /home/cat/flow-ring-gateway/flow_ring_gateway.py --config /home/cat/flow-ring-gateway/gateway.json
 Restart=always
 RestartSec=2
-User=flowring
-SupplementaryGroups= bluetooth
 Environment=PYTHONUNBUFFERED=1
 
 [Install]

@@ -3,6 +3,10 @@
   "serial_port": "/dev/ttyACM0",
   "baud_rate": 115200,
   "reconnect_seconds": 1.0,
+  "reconnect_schedule_seconds": [1, 2, 4, 8, 10],
+  "scan_timeout_seconds": 8.0,
+  "connect_timeout_seconds": 15.0,
+  "pair": true,
   "waiting_log_seconds": 30.0,
   "ack_repetitions": 3,
   "dedupe_cache_size": 128,
@@ -10,6 +14,7 @@
   "audio_timeout_seconds": 0.25,
   "control_socket": "/run/cypher/ring-gateway.sock",
   "state_path": "/home/cat/cypher/config/ring.json",
+  "device_state_path": "/home/cat/cypher/config/ring-device.json",
   "banks": {
     "performance": {
       "punch_forward": "gesture_punch_forward",

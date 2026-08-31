@@ -79,6 +79,14 @@ def extract_features(rows, profile):
     features["total_accel_energy"] = sum(
         features[f"accel_energy_{axis}"] for axis in "xyz"
     )
+    end_start = int(0.8 * len(rows))
+    accel_total_energy = sum(
+        sum(value * value for value in axis) for axis in accel_filtered
+    )
+    accel_end_energy = sum(
+        sum(value * value for value in axis[end_start:]) for axis in accel_filtered
+    )
+    features["accel_end_energy_share"] = accel_end_energy / max(accel_total_energy, 1e-9)
     groups = (
         ("accel_peak", "accel_peak_share"),
         ("accel_energy", "accel_energy_share"),
@@ -205,6 +213,7 @@ def classify(rows, profile):
         "directional_prototype_v3",
         "directional_prototype_v4",
         "directional_prototype_v5",
+        "directional_prototype_v6",
     ):
         if profile.get("fixed_point_replay"):
             q = int(profile.get("fixed_point_q", 1024))
@@ -235,7 +244,22 @@ def classify(rows, profile):
             return "unknown", 0, {gesture: 0 for gesture in GESTURES}, features
         gate = profile.get("completeness_gates", {}).get(best_gesture)
         if gate:
-            if features[gate["feature"]] < float(gate["threshold"]):
+            if gate.get("classifier") == "completion_prototype_v6":
+                completion_ranked = []
+                for prototype in gate["prototypes"]:
+                    targets = (
+                        [round(float(target) * q) for target in prototype["values"]]
+                        if profile.get("fixed_point_replay")
+                        else prototype["values"]
+                    )
+                    distance = sum(
+                        (value - float(target)) ** 2
+                        for value, target in zip(values, targets)
+                    )
+                    completion_ranked.append((distance, prototype["complete"]))
+                if not min(completion_ranked)[1]:
+                    return "unknown", 0, {gesture: 0 for gesture in GESTURES}, features
+            elif features[gate["feature"]] < float(gate["threshold"]):
                 return "unknown", 0, {gesture: 0 for gesture in GESTURES}, features
             if features["duration_ms"] < float(gate.get("minimum_duration_ms", 0.0)):
                 return "unknown", 0, {gesture: 0 for gesture in GESTURES}, features
@@ -243,6 +267,10 @@ def classify(rows, profile):
             if (
                 maximum_feature is not None
                 and features[maximum_feature] > float(gate["maximum_threshold"])
+            ):
+                return "unknown", 0, {gesture: 0 for gesture in GESTURES}, features
+            if features["accel_end_energy_share"] < float(
+                gate.get("minimum_accel_end_energy_share", 0.0)
             ):
                 return "unknown", 0, {gesture: 0 for gesture in GESTURES}, features
         second_distance = ranked[1][0]

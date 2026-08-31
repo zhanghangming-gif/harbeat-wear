@@ -82,16 +82,16 @@ class BleProcessorTests(unittest.TestCase):
             "dedupe_cache_size": 128,
             "banks": {
                 "performance": {
-                    "punch_forward": "gesture_punch_forward",
-                    "flick_up": "gesture_flick_up",
-                    "swipe_side": "gesture_swipe_side",
-                    "wrist_roll": "gesture_wrist_roll",
+                    "punch_forward": "snare_impact",
+                    "flick_up": "air_horn",
+                    "swipe_side": "beat_stutter",
+                    "wrist_roll": "bass_drop",
                 },
                 "dj": {
-                    "punch_forward": "dj_punch",
-                    "flick_up": "dj_flick",
-                    "swipe_side": "dj_swipe",
-                    "wrist_roll": "dj_roll",
+                    "punch_forward": "bass_drop",
+                    "flick_up": "whoosh",
+                    "swipe_side": "scratch",
+                    "wrist_roll": "spinback",
                 },
             },
         }
@@ -109,8 +109,8 @@ class BleProcessorTests(unittest.TestCase):
             self.processor.handle_event("AA:BB:CC:DD:EE:FF", decode_event(event_bytes()))
         )
         self.assertEqual(reply["status"], "accepted")
-        self.assertEqual(reply["audio_key"], "gesture_punch_forward")
-        self.assertEqual(self.audio.effects, ["gesture_punch_forward"])
+        self.assertEqual(reply["audio_key"], "snare_impact")
+        self.assertEqual(self.audio.effects, ["snare_impact"])
 
     def test_audio_failure_is_rejected(self):
         self.audio.error = "audio_not_ready"
@@ -142,7 +142,7 @@ class BleProcessorTests(unittest.TestCase):
         self.processor.handle_event(
             "AA:BB:CC:DD:EE:FF", decode_event(event_bytes(2, "flick_up"))
         )
-        self.assertEqual(self.audio.effects[-1], "dj_flick")
+        self.assertEqual(self.audio.effects[-1], "whoosh")
         self.assertEqual(json.loads(Path(self.config["state_path"]).read_text())["bank"], "dj")
 
 

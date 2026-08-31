@@ -1,0 +1,23 @@
+diff --git a/audio-engine/engine.py b/audio-engine/engine.py
+--- a/audio-engine/engine.py
++++ b/audio-engine/engine.py
+@@ -3063,5 +3063,8 @@ class AudioEngineMVP:
+             buf = self.ring_samples.get(effect)
+             if buf is None:
+                 return {"effect": effect, "error": "effect_missing"}
++            # Ring effects are independent one-shots and must remain audible
++            # when no song is currently playing.
++            self._ensure_stream()
+             self._one_shot_keys.append((effect, [buf, 0]))
+             return {"effect": effect, "action": "one_shot"}
+@@ -3172,5 +3175,9 @@ class AudioEngineMVP:
+             logger.warning("sounddevice status: %s", status)
+         with self._lock:
+             if not self._playing or self._paused or self.active_deck.audio is None:
+-                outdata.fill(0)
++                if self._one_shot_keys:
++                    one_shots = self._mix_one_shots(frames)
++                    outdata[:] = self._apply_limiter(one_shots, frames)
++                else:
++                    outdata.fill(0)
+                 return

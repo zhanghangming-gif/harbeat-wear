@@ -50,17 +50,19 @@ seconds. Plugging the ring into the RK should make it reconnect automatically.
 
 ## Audio assets
 
-The current classifier-debug mapping speaks the recognized Chinese gesture
-name. Both banks intentionally use the same four keys while this mode is
-active:
+The production mapping uses the seven stable effect keys from the V0.1 design:
 
-`gesture_punch_forward`, `gesture_flick_up`, `gesture_swipe_side`, and
-`gesture_wrist_roll`.
+| Gesture | `performance` | `dj` |
+| --- | --- | --- |
+| `punch_forward` | `snare_impact` | `bass_drop` |
+| `flick_up` | `air_horn` | `whoosh` |
+| `swipe_side` | `beat_stutter` | `scratch` |
+| `wrist_roll` | `bass_drop` | `spinback` |
 
-The earlier development effect keys remain supported by the Audio Engine:
-
-`snare_impact`, `air_horn`, `beat_stutter`, `bass_drop`, `whoosh`, `scratch`,
-and `spinback`.
+The optional classifier-debug assets `gesture_punch_forward`,
+`gesture_flick_up`, `gesture_swipe_side`, and `gesture_wrist_roll` remain in
+`rk-integration/gesture-name-audio/`, but are not used by the production bank
+configuration.
 
 The generated Chinese WAV files and the idempotent RK installer are under
 `rk-integration/gesture-name-audio/`. Run the installer on the RK after copying

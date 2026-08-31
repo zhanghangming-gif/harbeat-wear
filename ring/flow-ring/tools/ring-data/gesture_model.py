@@ -201,7 +201,11 @@ def classify(rows, profile):
     if profile.get("classifier") == "firmware_heuristic_v1":
         return _classify_firmware_heuristic(rows, profile)
     features = extract_features(rows, profile)
-    if profile.get("classifier") in ("directional_prototype_v3", "directional_prototype_v4"):
+    if profile.get("classifier") in (
+        "directional_prototype_v3",
+        "directional_prototype_v4",
+        "directional_prototype_v5",
+    ):
         if profile.get("fixed_point_replay"):
             q = int(profile.get("fixed_point_q", 1024))
             values = []
@@ -234,6 +238,12 @@ def classify(rows, profile):
             if features[gate["feature"]] < float(gate["threshold"]):
                 return "unknown", 0, {gesture: 0 for gesture in GESTURES}, features
             if features["duration_ms"] < float(gate.get("minimum_duration_ms", 0.0)):
+                return "unknown", 0, {gesture: 0 for gesture in GESTURES}, features
+            maximum_feature = gate.get("maximum_feature")
+            if (
+                maximum_feature is not None
+                and features[maximum_feature] > float(gate["maximum_threshold"])
+            ):
                 return "unknown", 0, {gesture: 0 for gesture in GESTURES}, features
         second_distance = ranked[1][0]
         confidence = max(

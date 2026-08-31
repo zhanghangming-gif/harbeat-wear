@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 REPLAY = ROOT / "tools" / "ring-data" / "replay.py"
-PROFILE = ROOT / "profiles" / "gesture_profile_v4.json"
+PROFILE = ROOT / "profiles" / "gesture_profile_v5.json"
 INPUTS = sorted((ROOT / "data" / "ring-gestures").glob("*/samples.csv"))
 
 
@@ -46,15 +46,13 @@ floating = run_replay(False)
 fixed = run_replay(True)
 
 assert floating["trial_count"] == 198
-assert floating["overall_accuracy"] >= 0.92
+assert floating["overall_accuracy"] >= 0.95
 assert all(value >= 0.88 for value in floating["recall"].values())
-assert floating["unknown_rejection_rate"] < 0.98, (
-    "Update the Gate 2 report when the strict rejection target is reached"
-)
+assert floating["unknown_rejection_rate"] == 1.0
 assert summary(floating) == summary(fixed)
 
 print(
-    "profile v4 replay PASS: "
+    "profile v5 replay PASS: "
     f"trials={floating['trial_count']} "
     f"accuracy={floating['overall_accuracy']:.1%} "
     f"unknown_rejection={floating['unknown_rejection_rate']:.1%} "

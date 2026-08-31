@@ -249,14 +249,23 @@ int gesture_engine_classify(enum ring_gesture *gesture, uint8_t *confidence_q8,
 	uint8_t label = flow_ring_prototype_label[best];
 	int64_t gyro_norm_mdps = stats.gyro_norm_peak * 57296LL / 1000000LL;
 	int64_t accel_pos_z_mg = stats.accel_pos_peak[2] * 100LL / 980665LL;
+	int64_t accel_norm_mg = stats.accel_norm_peak * 100LL / 980665LL;
 	int64_t gyro_z_angle_mdeg = stats.gyro_angle[2] * 57296LL / 1000000000000LL;
+	int64_t gyro_x_signed_angle_mdeg = stats.gyro_signed_angle[0] * 57296LL /
+					       1000000000000LL;
 	int64_t duration_ms = (int64_t)(samples[sample_count - 1U].timestamp_us -
 					 samples[0].timestamp_us) / 1000LL;
-	if ((label == RING_GESTURE_PUNCH_FORWARD && gyro_norm_mdps < FLOW_RING_PUNCH_MIN_GYRO_NORM_MDPS) ||
+	if ((label == RING_GESTURE_PUNCH_FORWARD &&
+	     (gyro_norm_mdps < FLOW_RING_PUNCH_MIN_GYRO_NORM_MDPS ||
+	      duration_ms < FLOW_RING_PUNCH_MIN_DURATION_MS ||
+	      gyro_x_signed_angle_mdeg > FLOW_RING_PUNCH_MAX_GYRO_X_SIGNED_ANGLE_MDEG)) ||
 	    (label == RING_GESTURE_FLICK_UP &&
 	     (accel_pos_z_mg < FLOW_RING_FLICK_MIN_ACCEL_Z_MG ||
 	      duration_ms < FLOW_RING_FLICK_MIN_DURATION_MS)) ||
-	    (label == RING_GESTURE_SWIPE_SIDE && gyro_z_angle_mdeg < FLOW_RING_SWIPE_MIN_GYRO_Z_ANGLE_MDEG)) {
+	    (label == RING_GESTURE_SWIPE_SIDE &&
+	     gyro_z_angle_mdeg < FLOW_RING_SWIPE_MIN_GYRO_Z_ANGLE_MDEG) ||
+	    (label == RING_GESTURE_WRIST_ROLL &&
+	     accel_norm_mg < FLOW_RING_ROLL_MIN_LINEAR_IMPACT_MG)) {
 		*confidence_q8 = 0U;
 		k_mutex_unlock(&lock);
 		return -ENODATA;

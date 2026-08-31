@@ -59,6 +59,20 @@ The validation split was inspected while selecting the v5 rule family, so its
 acceptance threshold has been achieved. A fresh, sealed validation split with
 more partial actions and performers is required for strict acceptance.
 
+Profile v6 was then run as a genuinely sealed experiment on 2026-08-31. Before
+opening its validation rows, 80 tuning captures were used to freeze the model
+and 40 validation captures were hashed and committed. The model adds complete
+flick/swipe prototypes, a flick completeness prototype gate, and a swipe gate
+using the final 20% acceleration-energy share.
+
+On the sealed 40-trial set, complete flick and swipe recall were both 10/10,
+but only 15/20 incomplete actions were rejected (75%). Four partial flicks and
+one partial swipe were false accepts. Across all 238 validation trials, overall
+accuracy was 89.9%, unknown rejection 86.8%, and punch/flick recall fell below
+88%. Float and Q10 aggregates match. Profile v6 therefore **failed** Gate 2,
+was not deployed, and profile v5 remains the selected BLE-live profile. The
+ring was restored to v5 and reconnected to the bonded RK gateway.
+
 Evidence:
 
 - `profiles/gesture_profile_v3.json`
@@ -72,6 +86,12 @@ Evidence:
 - `docs/test-results/gate2-tuning-directional-prototype-v5-fixed.json`
 - `docs/test-results/gate2-validation-directional-prototype-v5.json`
 - `docs/test-results/gate2-validation-directional-prototype-v5-fixed.json`
+- `profiles/gesture_profile_v6.json`
+- `docs/test-results/gate2-v6-sealed-validation.sha256`
+- `docs/test-results/gate2-validation-v6-sealed.json`
+- `docs/test-results/gate2-validation-v6-sealed-fixed.json`
+- `docs/test-results/gate2-validation-directional-prototype-v6.json`
+- `docs/test-results/gate2-validation-directional-prototype-v6-fixed.json`
 
 The Gate 5 image containing profile v3 was built and flashed to probe
 `33F15593` on 2026-08-30. Later RK testing successfully classified `flick_up`

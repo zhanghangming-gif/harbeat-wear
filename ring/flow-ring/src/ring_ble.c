@@ -56,8 +56,21 @@ static struct ring_config active_config = {
 static uint8_t config_buffer[RING_CONFIG_MAX_ENCODED_SIZE];
 static size_t config_length;
 static struct k_work_delayable pairing_window_work;
+static struct k_work_delayable advertising_work;
 static bool pairing_window_open;
 static uint8_t bond_count;
+
+static void regenerate_event_sequence(void)
+{
+	uint64_t random_boot;
+
+	sys_rand_get(&random_boot, sizeof(random_boot));
+	(void)snprintf(boot_id, sizeof(boot_id), "%016llx", random_boot);
+	next_event_id = sys_rand32_get();
+	if (next_event_id == 0U) {
+		next_event_id = 1U;
+	}
+}
 
 static void emit_event(const struct ring_ble_event *event)
 {
@@ -202,18 +215,38 @@ static int indicate_pending(void)
 static void connected(struct bt_conn *conn, uint8_t conn_err)
 {
 	struct ring_ble_event event = { .type = RING_BLE_EVENT_CONNECTED };
+	int err;
 
 	if (conn_err != 0U) {
 		LOG_WRN("connect failed err=0x%02x", conn_err);
 		return;
 	}
+	(void)k_work_cancel_delayable(&advertising_work);
 	LOG_INF("connect callback peer=%s", bt_conn_dst_str(conn));
 	current_conn = bt_conn_ref(conn);
 	LOG_INF("connected peer=%s", bt_conn_dst_str(conn));
+	err = bt_conn_set_security(conn, BT_SECURITY_L2);
+	if (err != 0 && err != -EALREADY) {
+		LOG_WRN("security request failed peer=%s err=%d", bt_conn_dst_str(conn), err);
+	}
 	emit_event(&event);
 }
 
 static int start_advertising(void);
+
+static void advertising_work_handler(struct k_work *work)
+{
+	int err;
+
+	ARG_UNUSED(work);
+	err = start_advertising();
+	if (err != 0 && err != -EALREADY &&
+	    (bond_count > 0U || pairing_window_open ||
+	     IS_ENABLED(CONFIG_FLOW_RING_DEVELOPMENT))) {
+		LOG_WRN("advertising retry err=%d", err);
+		(void)k_work_reschedule(&advertising_work, K_MSEC(500));
+	}
+}
 
 static void disconnected(struct bt_conn *conn, uint8_t reason)
 {
@@ -229,7 +262,11 @@ static void disconnected(struct bt_conn *conn, uint8_t reason)
 	emit_event(&event);
 	if (bond_count > 0U || pairing_window_open ||
 	    IS_ENABLED(CONFIG_FLOW_RING_DEVELOPMENT)) {
-		(void)start_advertising();
+		/* Let the host release the old connection object before allocating the
+		 * connectable advertiser's pending connection object.  Starting directly
+		 * from the disconnect callback can fail with CONFIG_BT_MAX_CONN=1.
+		 */
+		(void)k_work_reschedule(&advertising_work, K_MSEC(100));
 	}
 }
 
@@ -314,7 +351,6 @@ int ring_ble_init(ring_ble_event_handler_t handler)
 {
 	bt_addr_le_t addresses[1];
 	size_t count = ARRAY_SIZE(addresses);
-	uint64_t random_boot;
 	int err;
 
 	event_handler = handler;
@@ -340,12 +376,7 @@ int ring_ble_init(ring_ble_event_handler_t handler)
 		return err;
 	}
 
-	sys_rand_get(&random_boot, sizeof(random_boot));
-	(void)snprintf(boot_id, sizeof(boot_id), "%016llx", random_boot);
-	next_event_id = sys_rand32_get();
-	if (next_event_id == 0U) {
-		next_event_id = 1U;
-	}
+	regenerate_event_sequence();
 
 	err = bt_conn_auth_info_cb_register(&auth_info_callbacks);
 	LOG_INF("auth callbacks register err=%d", err);
@@ -359,6 +390,7 @@ int ring_ble_init(ring_ble_event_handler_t handler)
 		bond_count = 0U;
 	}
 	pairing_window_open = bond_count == 0U;
+	k_work_init_delayable(&advertising_work, advertising_work_handler);
 	k_work_init_delayable(&pairing_window_work, pairing_window_timeout);
 	if (pairing_window_open) {
 		(void)k_work_reschedule(&pairing_window_work, K_SECONDS(120));
@@ -401,7 +433,7 @@ int ring_ble_send_gesture(enum ring_gesture gesture, uint8_t confidence_q8,
 	strcpy(pending_event.boot_id, boot_id);
 	pending_event.event_id = next_event_id++;
 	if (next_event_id == 0U) {
-		next_event_id = 1U;
+		regenerate_event_sequence();
 	}
 	pending_event.gesture = gesture;
 	pending_event.confidence_q8 = confidence_q8;

@@ -30,11 +30,25 @@ The token is never sent to browser JavaScript.
 
 ## Test
 
-No third-party Python or JavaScript packages are required.
+The proxy/server suite uses only the Python standard library:
 
 ```sh
 python3 -m unittest discover -s tests -v
 ```
+
+The Gate 4 browser suite drives the real page in Chromium and covers the
+offline/retry display, bank saving state, successful persistence response, and
+server-value rollback after a failed save:
+
+```sh
+npm ci
+npx playwright install chromium
+npm run test:browser
+```
+
+To reuse an installed Chrome/Chromium executable instead of downloading the
+Playwright browser, set `FLOW_RING_BROWSER_EXECUTABLE` to its absolute path.
+Set `FLOW_RING_TEST_PYTHON` when `python3` is not the desired interpreter.
 
 ## Install on RK3588
 

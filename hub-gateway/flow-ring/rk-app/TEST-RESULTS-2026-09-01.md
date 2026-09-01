@@ -21,6 +21,26 @@ Ran 4 tests in 1.025s — OK
 The tests cover static app delivery, status proxying, optional Edge token
 forwarding, supported bank persistence, and invalid bank rejection.
 
+Browser-level Gate 4 acceptance tests were executed on Windows with Playwright
+1.62.1 and Chrome 151.0.7922.174 against the real RK App HTML/CSS/JavaScript:
+
+```text
+npm run test:browser
+Running 3 tests using 1 worker
+3 passed (7.3s)
+```
+
+The browser suite verifies these user-visible behaviors rather than only the
+Python proxy API:
+
+- an Edge Agent outage renders `RK 服务离线`, the actionable error banner, and
+  a retry button; retry recovers the connected and paired status card;
+- selecting `dj` exposes `保存中…`, disables both bank controls during the
+  write, then renders `保存成功` and the success toast;
+- a failed bank write renders `保存失败`, translates the Gateway error for the
+  user, re-reads status, and restores the `performance` selector held by the
+  server.
+
 Executed against the deployed Gateway source and product bank configuration:
 
 ```text

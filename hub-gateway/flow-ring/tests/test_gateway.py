@@ -87,7 +87,7 @@ class GatewayTests(unittest.TestCase):
     def test_audio_success_is_required_before_accepted_ack(self):
         reply = self.gateway.handle_event(self.event())
         self.assertIn("status=accepted", reply)
-        self.assertEqual(self.audio.effects, ["gesture_punch_forward"])
+        self.assertEqual(self.audio.effects, ["snare_impact"])
 
     def test_audio_failure_returns_rejected(self):
         self.audio.error = "audio_missing"
@@ -110,9 +110,40 @@ class GatewayTests(unittest.TestCase):
         response = self.gateway.control_response({"cmd": "set_bank", "bank": "dj"})
         self.assertTrue(response["ok"])
         self.gateway.handle_event(self.event(2, "flick_up"))
-        self.assertEqual(self.audio.effects[-1], "gesture_flick_up")
+        self.assertEqual(self.audio.effects[-1], "whoosh")
         payload = json.loads(Path(self.gateway.config["state_path"]).read_text())
         self.assertEqual(payload["bank"], "dj")
+
+    def test_banks_match_the_product_sound_mapping(self):
+        self.assertEqual(
+            self.gateway.config["banks"]["performance"],
+            {
+                "punch_forward": "snare_impact",
+                "flick_up": "air_horn",
+                "swipe_side": "beat_stutter",
+                "wrist_roll": "bass_drop",
+            },
+        )
+        self.assertEqual(
+            self.gateway.config["banks"]["dj"],
+            {
+                "punch_forward": "bass_drop",
+                "flick_up": "whoosh",
+                "swipe_side": "scratch",
+                "wrist_roll": "spinback",
+            },
+        )
+
+    def test_shared_config_remains_ble_compatible(self):
+        self.assertEqual(
+            self.gateway.config["device_state_path"],
+            "/home/cat/cypher/config/ring-device.json",
+        )
+        self.assertEqual(
+            self.gateway.config["reconnect_schedule_seconds"],
+            [1, 2, 4, 8, 10],
+        )
+        self.assertTrue(self.gateway.config["pair"])
 
 
 if __name__ == "__main__":

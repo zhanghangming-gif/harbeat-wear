@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Flow Ring Console
+Comment=Open the local Flow Ring touchscreen console
+Exec=/usr/bin/chromium-browser --kiosk --app=http://127.0.0.1:8765 --no-first-run --disable-session-crashed-bubble --disable-infobars
+Terminal=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3

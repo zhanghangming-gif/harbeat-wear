@@ -32,21 +32,24 @@ seconds. Plugging the ring into the RK should make it reconnect automatically.
 
 ## Audio assets
 
-The current classifier-debug mapping speaks the recognized Chinese gesture
-name. Both banks intentionally use the same four keys while this mode is
-active:
+The two selectable banks use the product mappings from the Ring V0.1 design:
 
-`gesture_punch_forward`, `gesture_flick_up`, `gesture_swipe_side`, and
-`gesture_wrist_roll`.
+| Gesture | `performance` | `dj` |
+|---|---|---|
+| `punch_forward` | `snare_impact` | `bass_drop` |
+| `flick_up` | `air_horn` | `whoosh` |
+| `swipe_side` | `beat_stutter` | `scratch` |
+| `wrist_roll` | `bass_drop` | `spinback` |
 
-The earlier development effect keys remain supported by the Audio Engine:
+The named effect keys supported by the Audio Engine are:
 
 `snare_impact`, `air_horn`, `beat_stutter`, `bass_drop`, `whoosh`, `scratch`,
 and `spinback`.
 
 The generated Chinese WAV files and the idempotent RK installer are under
-`rk-integration/gesture-name-audio/`. Run the installer on the RK after copying
-the WAV files into `/home/cat/cypher/samples/`.
+`rk-integration/gesture-name-audio/`. They remain useful as a classifier debug
+mode, but that installer deliberately replaces both bank mappings and must not
+be run for the normal App-controlled performance configuration.
 
 `generate_ring_audio_fixtures.py` creates deterministic development-only WAV
 fixtures and a SHA-256 manifest. They are useful for integration testing but

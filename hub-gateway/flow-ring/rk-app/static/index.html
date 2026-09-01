@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2eee4">
+  <title>Flow Ring 控制台</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span></div>
+        <div>
+          <p class="eyebrow">MY LABEL · HARBEAT PERFORMANCE SYSTEM</p>
+          <h1>Flow Ring</h1>
+        </div>
+      </div>
+      <div id="connection-pill" class="connection-pill is-offline">
+        <span class="pulse-dot"></span>
+        <span id="connection-label">正在连接</span>
+      </div>
+    </header>
+
+    <section id="error-banner" class="error-banner" hidden aria-live="polite">
+      <span class="error-icon">!</span>
+      <div>
+        <strong id="error-title">系统暂不可用</strong>
+        <p id="error-detail">正在等待 RK 服务恢复</p>
+      </div>
+      <button id="retry-button" type="button">重新连接</button>
+    </section>
+
+    <div class="dashboard-grid">
+      <section class="card status-card" data-index="01">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DEVICE</p>
+            <h2>戒指状态</h2>
+          </div>
+          <span id="paired-badge" class="mini-badge">未配对</span>
+        </div>
+
+        <div class="device-overview">
+          <div id="battery-ring" class="battery-ring" style="--battery: 0">
+            <div class="battery-inner">
+              <span id="battery-value">--</span>
+              <small>电量</small>
+            </div>
+          </div>
+          <div class="device-copy">
+            <span id="device-id" class="device-name">等待设备</span>
+            <p id="device-summary">请保持戒指开机并靠近 RK3588</p>
+            <div class="tag-row">
+              <span id="transport-tag" class="tag">BLE</span>
+              <span id="audio-tag" class="tag tag-muted">音频检查中</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <span>固件版本</span>
+            <strong id="firmware-version">--</strong>
+          </div>
+          <div class="metric">
+            <span>手势配置</span>
+            <strong id="profile-version">--</strong>
+          </div>
+          <div class="metric">
+            <span>音频状态</span>
+            <strong id="audio-ready">检查中</strong>
+          </div>
+          <div class="metric">
+            <span>当前连接</span>
+            <strong id="pair-state">等待中</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card bank-card" data-index="02">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SOUND BANK</p>
+            <h2>选择音效库</h2>
+          </div>
+          <span id="save-state" class="save-state" aria-live="polite">已同步</span>
+        </div>
+        <p class="section-description">选择会保存在 RK3588。关闭此界面后，戒指仍继续使用最后保存的音效库。</p>
+
+        <div class="bank-switch" role="radiogroup" aria-label="音效库">
+          <button class="bank-option" type="button" data-bank="performance" role="radio" aria-checked="false">
+            <span class="bank-number">01</span>
+            <span class="bank-text">
+              <strong>演出音效</strong>
+              <small>冲击 · 号角 · 节拍</small>
+            </span>
+            <span class="select-indicator"></span>
+          </button>
+          <button class="bank-option" type="button" data-bank="dj" role="radio" aria-checked="false">
+            <span class="bank-number">02</span>
+            <span class="bank-text">
+              <strong>DJ 音效</strong>
+              <small>低音 · 刮碟 · 回旋</small>
+            </span>
+            <span class="select-indicator"></span>
+          </button>
+        </div>
+
+        <div id="mapping-list" class="mapping-list" aria-label="当前手势映射"></div>
+      </section>
+
+      <section class="card activity-card" data-index="03">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LIVE EVENT</p>
+            <h2>最近动作</h2>
+          </div>
+          <span id="event-time" class="event-time">暂无记录</span>
+        </div>
+        <div class="last-event">
+          <div id="gesture-icon" class="gesture-icon" aria-hidden="true">—</div>
+          <div>
+            <span id="gesture-name" class="gesture-name">等待动作</span>
+            <p id="audio-key" class="audio-key">触发后将在此显示音效</p>
+          </div>
+        </div>
+        <div class="live-line"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </section>
+    </div>
+
+    <footer>
+      <span>DESIGNED FOR INTENT · RK3588 LOCAL CONTROL</span>
+      <span id="last-updated">尚未同步</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

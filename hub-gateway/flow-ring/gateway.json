@@ -3,6 +3,10 @@
   "serial_port": "/dev/ttyACM0",
   "baud_rate": 115200,
   "reconnect_seconds": 1.0,
+  "reconnect_schedule_seconds": [1, 2, 4, 8, 10],
+  "scan_timeout_seconds": 8.0,
+  "connect_timeout_seconds": 15.0,
+  "pair": true,
   "waiting_log_seconds": 30.0,
   "ack_repetitions": 3,
   "dedupe_cache_size": 128,
@@ -10,18 +14,19 @@
   "audio_timeout_seconds": 0.25,
   "control_socket": "/run/cypher/ring-gateway.sock",
   "state_path": "/home/cat/cypher/config/ring.json",
+  "device_state_path": "/home/cat/cypher/config/ring-device.json",
   "banks": {
     "performance": {
-      "punch_forward": "gesture_punch_forward",
-      "flick_up": "gesture_flick_up",
-      "swipe_side": "gesture_swipe_side",
-      "wrist_roll": "gesture_wrist_roll"
+      "punch_forward": "snare_impact",
+      "flick_up": "air_horn",
+      "swipe_side": "beat_stutter",
+      "wrist_roll": "bass_drop"
     },
     "dj": {
-      "punch_forward": "gesture_punch_forward",
-      "flick_up": "gesture_flick_up",
-      "swipe_side": "gesture_swipe_side",
-      "wrist_roll": "gesture_wrist_roll"
+      "punch_forward": "bass_drop",
+      "flick_up": "whoosh",
+      "swipe_side": "scratch",
+      "wrist_roll": "spinback"
     }
   }
 }

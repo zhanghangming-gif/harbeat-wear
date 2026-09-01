@@ -1,0 +1,22 @@
+[Unit]
+Description=Flow Ring RK3588 Touchscreen App
+After=network-online.target cypher-edge-agent.service flow-ring-gateway.service
+Wants=cypher-edge-agent.service flow-ring-gateway.service
+
+[Service]
+Type=simple
+User=cat
+Group=cat
+WorkingDirectory=/home/cat/flow-ring-app
+EnvironmentFile=-/home/cat/cypher/deploy/cypher.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/cat/flow-ring-app/app.py --host 127.0.0.1 --port 8765 --edge-url http://127.0.0.1:9000
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

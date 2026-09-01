@@ -29,4 +29,12 @@ config FLOW_RING_RAW_IMU_CAPTURE
 	  machine-readable block over UART after release. Intended only for
 	  Gate 2 dataset collection.
 
+config FLOW_RING_NFC
+	bool "Expose the Flow Ring NFC identity tag"
+	default y
+	help
+	  Enables the read-only NFC-A Type 2 Tag used by the RK identity
+	  gateway. The tag publishes the protocol-v1 business identity while
+	  the RK binds the hardware NFCID1 to the ring registry.
+
 source "Kconfig.zephyr"

@@ -29,3 +29,7 @@ target_sources(app PRIVATE
 target_sources_ifdef(CONFIG_FLOW_RING_RAW_IMU_CAPTURE app PRIVATE
   src/raw_imu_capture.c
 )
+
+target_sources_ifdef(CONFIG_FLOW_RING_NFC app PRIVATE
+  src/ring_nfc.c
+)

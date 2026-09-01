@@ -7,6 +7,7 @@
 #include <flow_ring/diagnostics.h>
 #include <flow_ring/imu_sampler.h>
 #include <flow_ring/raw_imu_capture.h>
+#include <flow_ring/ring_nfc.h>
 
 LOG_MODULE_REGISTER(flow_ring, LOG_LEVEL_INF);
 
@@ -37,6 +38,15 @@ int main(void)
 	if (err != 0) {
 		LOG_ERR("Gate 1A failed: battery ADC init err=%d", err);
 		return err;
+	}
+
+	if (IS_ENABLED(CONFIG_FLOW_RING_NFC)) {
+		err = ring_nfc_init();
+		if (err != 0) {
+			LOG_ERR("NFC identity unavailable: err=%d", err);
+		} else {
+			LOG_INF("NFC identity ready: ring_id=%s", ring_nfc_business_id());
+		}
 	}
 
 	if (IS_ENABLED(CONFIG_FLOW_RING_RAW_IMU_CAPTURE)) {

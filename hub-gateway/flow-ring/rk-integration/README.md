@@ -3,7 +3,13 @@
 `cypher-ring-integration.patch` records the changes deployed on the RK host to
 the separate `/home/cat/cypher` Audio Engine and Edge Agent source tree. Apply
 it from the Cypher source root with `git apply` (or inspect/apply the hunks when
-that tree is not a Git checkout), then restart:
+that tree is not a Git checkout). The deployed Cypher tree currently has mixed
+line endings, so use `git apply --ignore-space-change --ignore-whitespace` when
+needed. Then apply `cypher-ring-idle-one-shot.patch`;
+it keeps Ring effects audible when the Audio Engine is idle or the previous
+song has ended. Finally apply `cypher-ring-low-latency.patch` so the callback
+block size and requested device latency can be configured without changing the
+engine defaults. Restart after the patches:
 
 ```sh
 sudo systemctl restart cypher-audio-engine.service
@@ -33,3 +39,9 @@ sudo systemctl restart cypher-audio-engine.service
 
 This setting is independent of the GNOME/PulseAudio default sink and survives
 display hot-plug and reboot.
+
+The same drop-in selects a 512-frame callback block and the ALSA low-latency
+profile. At 44.1 kHz, the callback period falls from 46.4 ms to 11.6 ms. The
+engine startup log records the requested settings and PortAudio's actual output
+latency. If the RK reports sustained callback underflows, return the block size
+to 1024 before changing any gesture or BLE behavior.

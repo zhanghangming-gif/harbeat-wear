@@ -1,0 +1,44 @@
+diff --git a/audio-engine/config.py b/audio-engine/config.py
+--- a/audio-engine/config.py
++++ b/audio-engine/config.py
+@@ -8,4 +8,16 @@ CACHE_DIR = CYPHER_HOME / "cache"
+ AUDIO_SOCKET = "/tmp/cypher-audio.sock"
+ SAMPLE_RATE = 44100
+-BLOCK_SIZE = 2048
++
++
++def _bounded_block_size(raw: str) -> int:
++    value = int(raw)
++    if value < 128 or value > 2048 or value & (value - 1):
++        raise ValueError("CYPHER_AUDIO_BLOCK_SIZE must be a power of two from 128 to 2048")
++    return value
++
++
++BLOCK_SIZE = _bounded_block_size(os.environ.get("CYPHER_AUDIO_BLOCK_SIZE", "2048"))
++AUDIO_LATENCY = os.environ.get("CYPHER_AUDIO_LATENCY", "high").strip().lower()
++if AUDIO_LATENCY not in {"low", "high"}:
++    raise ValueError("CYPHER_AUDIO_LATENCY must be low or high")
+ REQUIRE_STEMS_FOR_PLAY = os.environ.get("CYPHER_REQUIRE_STEMS_FOR_PLAY", "0").lower() in (
+diff --git a/audio-engine/engine.py b/audio-engine/engine.py
+--- a/audio-engine/engine.py
++++ b/audio-engine/engine.py
+@@ -16,5 +16,5 @@ import sounddevice as sd
+ import soundfile as sf
+ 
+-from config import BLOCK_SIZE, CACHE_DIR, CYPHER_HOME, REQUIRE_STEMS_FOR_PLAY, SAMPLE_RATE, resolve_audio_device
++from config import AUDIO_LATENCY, BLOCK_SIZE, CACHE_DIR, CYPHER_HOME, REQUIRE_STEMS_FOR_PLAY, SAMPLE_RATE, resolve_audio_device
+ from dsp import Biquad
+ from envelope_runner import eval_deck
+@@ -537,2 +537,3 @@ class AudioEngineMVP:
+             blocksize=BLOCK_SIZE,
++            latency=AUDIO_LATENCY,
+             callback=self._callback,
+@@ -544,4 +545,7 @@ class AudioEngineMVP:
+         except Exception:
+             dev_name = str(device)
+-        logger.info("output stream started device=%s name=%s", device, dev_name)
++        logger.info(
++            "output stream started device=%s name=%s blocksize=%s requested_latency=%s actual_latency_ms=%.3f",
++            device, dev_name, BLOCK_SIZE, AUDIO_LATENCY, float(self._stream.latency) * 1000.0,
++        )
+ 

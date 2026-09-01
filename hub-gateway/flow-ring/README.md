@@ -4,8 +4,10 @@ This directory contains two transport adapters for the RK3588 host:
 
 - `usb_serial_gateway.py` is the current Gate 5 transport. It must run on the
   RK host, never on the Windows build/flash computer.
-- `flow_ring_gateway.py` is the earlier BLE Gate 3 adapter and remains available
-  for the later BLE bring-up work.
+- `flow_ring_gateway.py` is the production BLE Central path. It pairs with the
+  Ring, subscribes to indications, validates and deduplicates CBOR events,
+  waits for the Audio Engine one-shot response, and only then writes the
+  business ACK.
 
 The USB gateway reads `USB_EVENT` lines from `/dev/ttyACM0`, maps the gesture
 through the active `performance` or `dj` bank, and calls the Cypher Audio Engine
@@ -26,23 +28,41 @@ sudo systemctl enable --now flow-ring-usb-gateway.service
 systemctl status flow-ring-usb-gateway.service
 ```
 
+For BLE operation, install the same directory and virtual environment, then
+switch from the temporary USB service:
+
+```sh
+sudo cp flow-ring-gateway.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl disable --now flow-ring-usb-gateway.service
+sudo systemctl enable --now flow-ring-gateway.service
+systemctl status flow-ring-gateway.service
+```
+
+The BLE service requires a powered `hci0`, BlueZ, and membership in the
+`bluetooth` group. First discovery matches the complete Ring service UUID.
+After pairing, the selected BlueZ device identity is persisted and preferred
+on reconnect. Backoff is 1, 2, 4, 8, then 10 seconds with jitter.
+
 The service account needs `dialout` access. While the ring is disconnected,
 the service stays active and logs `USB_GATEWAY_WAITING` at most once every 30
 seconds. Plugging the ring into the RK should make it reconnect automatically.
 
 ## Audio assets
 
-The current classifier-debug mapping speaks the recognized Chinese gesture
-name. Both banks intentionally use the same four keys while this mode is
-active:
+The production mapping uses the seven stable effect keys from the V0.1 design:
 
-`gesture_punch_forward`, `gesture_flick_up`, `gesture_swipe_side`, and
-`gesture_wrist_roll`.
+| Gesture | `performance` | `dj` |
+| --- | --- | --- |
+| `punch_forward` | `snare_impact` | `bass_drop` |
+| `flick_up` | `air_horn` | `whoosh` |
+| `swipe_side` | `beat_stutter` | `scratch` |
+| `wrist_roll` | `bass_drop` | `spinback` |
 
-The earlier development effect keys remain supported by the Audio Engine:
-
-`snare_impact`, `air_horn`, `beat_stutter`, `bass_drop`, `whoosh`, `scratch`,
-and `spinback`.
+The optional classifier-debug assets `gesture_punch_forward`,
+`gesture_flick_up`, `gesture_swipe_side`, and `gesture_wrist_roll` remain in
+`rk-integration/gesture-name-audio/`, but are not used by the production bank
+configuration.
 
 The generated Chinese WAV files and the idempotent RK installer are under
 `rk-integration/gesture-name-audio/`. Run the installer on the RK after copying

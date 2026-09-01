@@ -3,7 +3,9 @@
 `cypher-ring-integration.patch` records the changes deployed on the RK host to
 the separate `/home/cat/cypher` Audio Engine and Edge Agent source tree. Apply
 it from the Cypher source root with `git apply` (or inspect/apply the hunks when
-that tree is not a Git checkout), then restart:
+that tree is not a Git checkout). Then apply
+`cypher-ring-idle-one-shot.patch`; it keeps Ring effects audible when the Audio
+Engine is idle or the previous song has ended. Restart after both patches:
 
 ```sh
 sudo systemctl restart cypher-audio-engine.service

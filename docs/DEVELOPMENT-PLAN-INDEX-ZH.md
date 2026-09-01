@@ -16,7 +16,7 @@
 6. [手环现场加固](superpowers/plans/2026-08-27-flow-wrist-field-hardening.md)：触控、离线、重连、功耗、错误恢复和现场误触。
 7. [验证与发布](superpowers/plans/2026-08-27-flow-wear-validation-release.md)：端到端验收、证据留档和发布门槛。
 
-手环现有实现的快速说明见 [AI 开发接手手册](AI-DEVELOPMENT-HANDOFF.md)。BLE v1 的具体字段见 [BLE 协议](ble-protocol-v1.md)。
+手环现有实现的快速说明见 [AI 开发接手手册](../wrist/flow-wrist/docs/AI-DEVELOPMENT-HANDOFF.md)。BLE v1 的具体字段见 [BLE 协议](../wrist/flow-wrist/docs/ble-protocol-v1.md)。
 
 ## 2. 已经约定的产品行为
 

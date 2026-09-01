@@ -3,6 +3,13 @@
 
 #include <string.h>
 
+static void make_decorative(lv_obj_t *object)
+{
+    /* Decorative children must never steal a tap from their card/carousel. */
+    lv_obj_clear_flag(object, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_clear_flag(object, LV_OBJ_FLAG_SCROLLABLE);
+}
+
 static lv_obj_t *shape(lv_obj_t *parent,
                        int32_t x,
                        int32_t y,
@@ -20,7 +27,7 @@ static lv_obj_t *shape(lv_obj_t *parent,
     lv_obj_set_style_bg_opa(object, LV_OPA_COVER, 0);
     lv_obj_set_style_border_color(object, flow_color_ink(), 0);
     lv_obj_set_style_border_width(object, 2, 0);
-    lv_obj_clear_flag(object, LV_OBJ_FLAG_SCROLLABLE);
+    make_decorative(object);
     return object;
 }
 
@@ -32,11 +39,12 @@ static void set_art_y(void *object, int32_t y)
 void flow_ui_art_energy(lv_obj_t *parent, uint8_t energy)
 {
     lv_obj_set_size(parent, 160, 120);
-    lv_obj_clear_flag(parent, LV_OBJ_FLAG_SCROLLABLE);
+    make_decorative(parent);
 
     lv_obj_t *dancer = lv_image_create(parent);
     lv_image_set_src(dancer, &flow_dancer_hiphop);
     lv_obj_set_pos(dancer, 13, 4);
+    make_decorative(dancer);
 
     const uint8_t line_count = energy > 5 ? 5 : energy;
     for (uint8_t index = 0; index < line_count; ++index) {
@@ -47,6 +55,7 @@ void flow_ui_art_energy(lv_obj_t *parent, uint8_t energy)
         lv_obj_set_style_radius(line, 2, 0);
         lv_obj_set_style_bg_color(line, index % 2 == 0 ? flow_color_pink() : flow_color_blue(), 0);
         lv_obj_set_style_bg_opa(line, LV_OPA_COVER, 0);
+        make_decorative(line);
     }
 
     lv_anim_t bob;
@@ -64,7 +73,7 @@ void flow_ui_art_energy(lv_obj_t *parent, uint8_t energy)
 void flow_ui_art_record(lv_obj_t *parent, lv_color_t accent)
 {
     lv_obj_set_size(parent, 160, 120);
-    lv_obj_clear_flag(parent, LV_OBJ_FLAG_SCROLLABLE);
+    make_decorative(parent);
     shape(parent, 29, 9, 102, 102, flow_color_ink(), LV_RADIUS_CIRCLE);
     shape(parent, 48, 28, 64, 64, flow_color_paper(), LV_RADIUS_CIRCLE);
     shape(parent, 61, 41, 38, 38, accent, LV_RADIUS_CIRCLE);
@@ -83,8 +92,9 @@ void flow_ui_art_style(lv_obj_t *parent, const char *style_id)
     }
 
     lv_obj_set_size(parent, 160, 120);
-    lv_obj_clear_flag(parent, LV_OBJ_FLAG_SCROLLABLE);
+    make_decorative(parent);
     lv_obj_t *dancer = lv_image_create(parent);
     lv_image_set_src(dancer, asset);
     lv_obj_align(dancer, LV_ALIGN_CENTER, 0, 0);
+    make_decorative(dancer);
 }

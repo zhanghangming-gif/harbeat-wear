@@ -1,0 +1,17 @@
+[Unit]
+Description=Flow Wear development-only fake music engine
+Before=flow-wear-gateway.service
+
+[Service]
+Type=simple
+User=flow-wear-gateway
+Group=flow-wear
+ExecStart=/opt/flow-wear/gateway/venv/bin/flow-wear-fake-engine --socket /run/flow-wear/engine.sock
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/run/flow-wear
+

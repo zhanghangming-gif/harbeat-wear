@@ -247,7 +247,8 @@ static void poster_event_cb(lv_event_t *event)
     const int32_t abs_y = delta_y < 0 ? -delta_y : delta_y;
     s_carousel.pointer_tracking = false;
 
-    if (abs_x < 12 && abs_y < 12) {
+    if (abs_x < FLOW_CAROUSEL_TAP_SLOP_PX &&
+        abs_y < FLOW_CAROUSEL_TAP_SLOP_PX) {
         layout_pages(0);
         if (!s_carousel.hub_ready) {
             emit_selection();

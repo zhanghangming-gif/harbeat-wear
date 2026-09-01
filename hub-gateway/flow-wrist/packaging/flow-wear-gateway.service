@@ -1,0 +1,22 @@
+[Unit]
+Description=Flow Wear Hub Gateway
+After=bluetooth.service network.target flow-wear-cypher-adapter.service
+Wants=bluetooth.service
+Requires=flow-wear-cypher-adapter.service
+
+[Service]
+Type=simple
+User=flow-wear-gateway
+Group=flow-wear
+EnvironmentFile=-/etc/flow-wear/gateway.env
+ExecStart=/opt/flow-wear/gateway/venv/bin/flow-wear-gateway
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/run/flow-wear /var/lib/flow-wear /var/log/flow-wear
+
+[Install]
+WantedBy=multi-user.target

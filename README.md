@@ -1,17 +1,20 @@
 # HarBeat Wear
 
-HarBeat Wear 保存 Flow Wrist、Flow Ring 和 Wear Hub Gateway 的设备侧代码。
+HarBeat Wear 保存 Flow Wrist、Flow Ring、RK3588 Hub Gateway 和 NFC 身份网关的设备侧代码。
 
 ## 当前状态
 
 - Wrist：Waveshare ESP32-S3-Touch-AMOLED-2.06，V0.1 Alpha 开发中；
-- Hub Gateway：RK3588 / BlueZ，V0.1 开发中；
+- Hub Gateway：RK3588 / BlueZ，分别承载 Wrist 音乐控制和 Ring 手势音效；
 - Ring：XIAO nRF54L15 Sense，V0.1 手势音效戒指设计已批准；
+- NFC：NFC-102 USB 读卡器，使用标签 UID 在 RK 上绑定业务 Ring ID。
 
 ## 目录
 
 - `wrist/flow-wrist`：ESP-IDF Wrist 固件；
-- `hub-gateway`：RK3588 BLE 与音乐引擎网关；
+- `hub-gateway/flow-wrist`：Wrist BLE、状态同步与音乐方向控制网关；
+- `hub-gateway/flow-ring`：Ring BLE 手势、音效触发与 ACK 网关；
+- `ring-nfc-gateway`：Ring NFC UID 注册、识别和本机查询服务；
 - `contracts`：BLE 和 Engine IPC 的唯一协议来源；
 - `docs/superpowers`：批准的设计和执行计划；
 - `ring/flow-ring`：nRF Connect SDK / Zephyr Ring 固件与开发文档。

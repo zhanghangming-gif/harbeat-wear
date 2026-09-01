@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "tracks": [
+    {"song_id": 101, "energy": 1, "style": "hiphop", "bpm": 84},
+    {"song_id": 102, "energy": 2, "style": "hiphop", "bpm": 90},
+    {"song_id": 103, "energy": 3, "style": "hiphop", "bpm": 96},
+    {"song_id": 104, "energy": 4, "style": "hiphop", "bpm": 102},
+    {"song_id": 105, "energy": 5, "style": "hiphop", "bpm": 108},
+    {"song_id": 201, "energy": 3, "style": "breaking", "bpm": 104},
+    {"song_id": 202, "energy": 3, "style": "funk", "bpm": 100},
+    {"song_id": 203, "energy": 3, "style": "locking", "bpm": 102}
+  ]
+}

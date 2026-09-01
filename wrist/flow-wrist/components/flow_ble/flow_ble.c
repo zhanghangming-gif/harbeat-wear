@@ -8,6 +8,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/timers.h"
 #include "host/ble_hs.h"
+#include "host/ble_store.h"
 #include "host/util/util.h"
 #include "nimble/nimble_port.h"
 #include "nimble/nimble_port_freertos.h"
@@ -430,6 +431,29 @@ static int gap_event(struct ble_gap_event *event, void *arg)
                  encrypted ? "ready" : "failed", event->enc_change.status, rc);
         report_link_state();
         return 0;
+    }
+
+    case BLE_GAP_EVENT_REPEAT_PAIRING: {
+        /*
+         * A Central can legitimately lose its local bond (OS reinstall,
+         * explicit unpair, gateway replacement) while the Wrist still has
+         * the old LTK.  Delete only that peer's stale keys and let NimBLE
+         * restart pairing instead of leaving both sides stuck forever.
+         */
+        struct ble_gap_conn_desc description;
+        const int rc = ble_gap_conn_find(event->repeat_pairing.conn_handle,
+                                         &description);
+        if (rc != 0) {
+            ESP_LOGW(TAG, "Repeat pairing peer lookup failed: %d", rc);
+            return BLE_GAP_REPEAT_PAIRING_IGNORE;
+        }
+        const int delete_rc = ble_store_util_delete_peer(&description.peer_id_addr);
+        if (delete_rc != 0) {
+            ESP_LOGW(TAG, "Could not delete stale peer bond: %d", delete_rc);
+            return BLE_GAP_REPEAT_PAIRING_IGNORE;
+        }
+        ESP_LOGW(TAG, "Deleted stale peer bond; retrying secure pairing");
+        return BLE_GAP_REPEAT_PAIRING_RETRY;
     }
 
     case BLE_GAP_EVENT_NOTIFY_TX:

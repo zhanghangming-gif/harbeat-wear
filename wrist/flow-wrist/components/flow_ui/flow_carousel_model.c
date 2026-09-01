@@ -52,13 +52,18 @@ flow_carousel_release_t flow_carousel_release(int32_t delta_x,
         return result;
     }
 
-    const bool crossed_distance = absolute(delta_x) >= 52;
-    const bool crossed_velocity = absolute(velocity_x) >= 720;
+    const bool crossed_distance =
+        absolute(delta_x) >= FLOW_CAROUSEL_SWIPE_DISTANCE_PX;
+    const bool crossed_velocity =
+        absolute(velocity_x) >= FLOW_CAROUSEL_SWIPE_VELOCITY_PX_S;
     if (!crossed_distance && !crossed_velocity) {
         return result;
     }
 
-    const int8_t requested_step = delta_x < 0 || velocity_x < -720 ? 1 : -1;
+    const int8_t requested_step =
+        delta_x < 0 || velocity_x < -FLOW_CAROUSEL_SWIPE_VELOCITY_PX_S
+            ? 1
+            : -1;
     if (flow_carousel_neighbor(index, requested_step, count, wrap) == index) {
         return result;
     }

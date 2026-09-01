@@ -1,0 +1,9 @@
+/var/log/flow-wear/gateway.jsonl {
+  daily
+  rotate 7
+  missingok
+  notifempty
+  compress
+  copytruncate
+}
+

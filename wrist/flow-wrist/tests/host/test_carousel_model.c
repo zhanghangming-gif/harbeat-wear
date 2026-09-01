@@ -18,6 +18,31 @@ static void test_small_drag_snaps_back(void)
     assert(result.duration_ms == 140);
 }
 
+static void test_sensitive_swipe_thresholds(void)
+{
+    assert(flow_carousel_release(
+               FLOW_CAROUSEL_SWIPE_DISTANCE_PX - 1,
+               2,
+               100,
+               2,
+               5,
+               false).step == 0);
+    assert(flow_carousel_release(
+               FLOW_CAROUSEL_SWIPE_DISTANCE_PX,
+               2,
+               100,
+               2,
+               5,
+               false).step == -1);
+    assert(flow_carousel_release(
+               8,
+               1,
+               FLOW_CAROUSEL_SWIPE_VELOCITY_PX_S,
+               2,
+               5,
+               false).step == -1);
+}
+
 static void test_distance_and_velocity_choose_one_step(void)
 {
     flow_carousel_release_t left = flow_carousel_release(-70, 8, -200, 2, 5, false);
@@ -56,6 +81,7 @@ int main(void)
 {
     test_drag_offset_is_clamped();
     test_small_drag_snaps_back();
+    test_sensitive_swipe_thresholds();
     test_distance_and_velocity_choose_one_step();
     test_vertical_and_energy_bounds_do_not_switch();
     test_style_neighbors_wrap();

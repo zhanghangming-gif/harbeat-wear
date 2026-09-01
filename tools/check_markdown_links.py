@@ -20,7 +20,7 @@ def find_missing_links(root: Path) -> list[str]:
                 continue
             resolved = (path.parent / target).resolve()
             if not resolved.exists():
-                missing.append(f"{path.relative_to(root)} -> {target}")
+                missing.append(f"{path.relative_to(root).as_posix()} -> {target}")
     return sorted(missing)
 
 

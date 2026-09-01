@@ -1,0 +1,22 @@
+[Unit]
+Description=Flow Wear adapter for Cypher Music Engine
+After=cypher-audio-engine.service
+Requires=cypher-audio-engine.service
+Before=flow-wear-gateway.service
+
+[Service]
+Type=simple
+User=cat
+Group=flow-wear
+ExecStart=/opt/flow-wear/gateway/venv/bin/flow-wear-cypher-adapter --catalog /etc/flow-wear/music-catalog.json
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=false
+ProtectSystem=strict
+ReadOnlyPaths=/home/cat/cypher
+ReadWritePaths=/run/flow-wear
+
+[Install]
+WantedBy=multi-user.target
+

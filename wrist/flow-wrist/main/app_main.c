@@ -3,6 +3,7 @@
 #include "esp_log.h"
 #include "esp_random.h"
 #include "flow_ble.h"
+#include "flow_carousel_model.h"
 #include "flow_core.h"
 #include "flow_gesture_engine.h"
 #include "flow_imu.h"
@@ -310,6 +311,12 @@ void app_main(void)
     ESP_ERROR_CHECK(display == NULL ? ESP_FAIL : ESP_OK);
     ESP_LOGI(TAG, "Display and touch initialized");
     ESP_ERROR_CHECK(bsp_display_lock(0) ? ESP_OK : ESP_FAIL);
+    bsp_display_rotate(display, LV_DISPLAY_ROTATION_180);
+    lv_indev_t *touch_input = bsp_display_get_input_dev();
+    if (touch_input != NULL) {
+        /* A wearable finger tap moves more than a mouse click; keep it a click. */
+        lv_indev_set_scroll_limit(touch_input, FLOW_CAROUSEL_TAP_SLOP_PX);
+    }
     flow_ui_init(ui_action_handler, NULL);
     flow_ui_render(&s_app_state);
     lv_obj_update_layout(lv_screen_active());

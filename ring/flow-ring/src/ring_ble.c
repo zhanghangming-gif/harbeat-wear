@@ -215,6 +215,7 @@ static int indicate_pending(void)
 static void connected(struct bt_conn *conn, uint8_t conn_err)
 {
 	struct ring_ble_event event = { .type = RING_BLE_EVENT_CONNECTED };
+	struct bt_conn_info info;
 	int err;
 
 	if (conn_err != 0U) {
@@ -225,6 +226,13 @@ static void connected(struct bt_conn *conn, uint8_t conn_err)
 	LOG_INF("connect callback peer=%s", bt_conn_dst_str(conn));
 	current_conn = bt_conn_ref(conn);
 	LOG_INF("connected peer=%s", bt_conn_dst_str(conn));
+	err = bt_conn_get_info(conn, &info);
+	if (err == 0 && info.type == BT_CONN_TYPE_LE) {
+		LOG_INF("initial connection parameters interval_us=%u latency=%u timeout_ms=%u",
+			info.le.interval_us, info.le.latency, info.le.timeout * 10U);
+	} else {
+		LOG_WRN("initial connection parameter read failed err=%d", err);
+	}
 	err = bt_conn_set_security(conn, BT_SECURITY_L2);
 	if (err != 0 && err != -EALREADY) {
 		LOG_WRN("security request failed peer=%s err=%d", bt_conn_dst_str(conn), err);
@@ -277,10 +285,19 @@ static void security_changed(struct bt_conn *conn, bt_security_t level,
 		level, err);
 }
 
+static void le_param_updated(struct bt_conn *conn, uint16_t interval,
+			     uint16_t latency, uint16_t timeout)
+{
+	ARG_UNUSED(conn);
+	LOG_INF("connection parameters interval_units=%u interval_us=%u latency=%u timeout_ms=%u",
+		interval, interval * 1250U, latency, timeout * 10U);
+}
+
 BT_CONN_CB_DEFINE(connection_callbacks) = {
 	.connected = connected,
 	.disconnected = disconnected,
 	.security_changed = security_changed,
+	.le_param_updated = le_param_updated,
 };
 
 static void pairing_complete(struct bt_conn *conn, bool bonded)

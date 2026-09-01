@@ -44,6 +44,8 @@ static char last_error_buffer[sizeof(((struct ring_ack *)0)->error)];
 static uint32_t usb_event_id;
 static enum ring_gesture detected_gesture = RING_GESTURE_PUNCH_FORWARD;
 static uint8_t detected_confidence = 255U;
+static uint32_t gesture_release_cycle;
+static uint32_t last_classify_us;
 static char usb_rx_line[96];
 static size_t usb_rx_len;
 static atomic_t usb_ack_pending;
@@ -129,13 +131,23 @@ static void touch_changed(bool pressed)
 		enum ring_gesture gesture;
 		uint8_t confidence;
 		uint16_t sample_count;
+		uint32_t classify_started = k_cycle_get_32();
+
+		gesture_release_cycle = board_io_last_release_cycle();
 		if (gesture_engine_classify(&gesture, &confidence, &sample_count) == 0) {
+			last_classify_us = k_cyc_to_us_floor32(k_cycle_get_32() - classify_started);
 			detected_gesture = gesture;
 			detected_confidence = confidence;
+			LOG_INF("gesture result timing classify_us=%u release_to_result_us=%u",
+				last_classify_us,
+				k_cyc_to_us_floor32(k_cycle_get_32() - gesture_release_cycle));
 			const struct controller_event detected = { .type = CONTROLLER_SIMULATED_GESTURE };
 			submit(&detected);
 		} else {
-			LOG_INF("gesture rejected samples=%u", sample_count);
+			last_classify_us = k_cyc_to_us_floor32(k_cycle_get_32() - classify_started);
+			LOG_INF("gesture rejected samples=%u classify_us=%u release_to_result_us=%u",
+				sample_count, last_classify_us,
+				k_cyc_to_us_floor32(k_cycle_get_32() - gesture_release_cycle));
 		}
 	}
 	const struct controller_event event = {
@@ -267,6 +279,11 @@ static void apply_actions(uint32_t actions)
 		} else {
 			LOG_INF("simulated gesture sent boot_id=%s event_id=%u",
 				pending_event.boot_id, pending_event.event_id);
+			if (!IS_ENABLED(CONFIG_FLOW_RING_GESTURE_SIMULATION)) {
+				LOG_INF("gesture send timing classify_us=%u release_to_indication_us=%u",
+					last_classify_us,
+					k_cyc_to_us_floor32(k_cycle_get_32() - gesture_release_cycle));
+			}
 		}
 	}
 	if ((actions & APP_ACTION_RETRY_EVENT) != 0U) {

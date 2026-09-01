@@ -17,5 +17,6 @@ void board_io_set_touch_handler(board_io_touch_handler_t handler);
 void board_io_led_set(bool enabled);
 void board_io_led_pulse(uint32_t duration_ms);
 void board_io_get_stats(struct board_io_stats *stats);
+uint32_t board_io_last_release_cycle(void);
 
 #endif /* FLOW_RING_BOARD_IO_H_ */

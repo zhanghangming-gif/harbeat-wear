@@ -126,12 +126,18 @@ static void compute_stats(struct sample_stats *stats)
 			accel_norm_sq += accel_filtered[axis] * accel_filtered[axis];
 			gyro_norm_sq += gyro_filtered[axis] * gyro_filtered[axis];
 		}
-		stats->accel_norm_peak = MAX(stats->accel_norm_peak, isqrt64(accel_norm_sq));
-		stats->gyro_norm_peak = MAX(stats->gyro_norm_peak, isqrt64(gyro_norm_sq));
+		/* Square root is monotonic. Keep the largest squared norm while
+		 * scanning and take one root per sensor after the loop instead of two
+		 * integer square roots for every IMU sample. This is bit-for-bit
+		 * equivalent for the peak features and completeness gates. */
+		stats->accel_norm_peak = MAX(stats->accel_norm_peak, accel_norm_sq);
+		stats->gyro_norm_peak = MAX(stats->gyro_norm_peak, gyro_norm_sq);
 		if (i >= (sample_count * 4U) / 5U) {
 			stats->accel_end_energy += accel_norm_sq;
 		}
 	}
+	stats->accel_norm_peak = isqrt64(stats->accel_norm_peak);
+	stats->gyro_norm_peak = isqrt64(stats->gyro_norm_peak);
 }
 
 static void normalized_features_q10(const struct sample_stats *stats,

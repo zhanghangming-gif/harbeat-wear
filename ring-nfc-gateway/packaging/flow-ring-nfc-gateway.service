@@ -1,0 +1,21 @@
+[Unit]
+Description=Flow Ring NFC Identity Gateway
+After=flow-ring-gateway.service
+Wants=flow-ring-gateway.service
+
+[Service]
+Type=simple
+User=cat
+Group=cat
+SupplementaryGroups=dialout
+RuntimeDirectory=flow-ring-nfc
+RuntimeDirectoryMode=0770
+StateDirectory=flow-ring-nfc
+StateDirectoryMode=0770
+ExecStart=/opt/flow-ring-nfc/venv/bin/flow-ring-nfc-gateway --config /etc/flow-ring-nfc/gateway.json
+Restart=always
+RestartSec=1
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

@@ -57,3 +57,21 @@ restored; it already contained the correct seven product effect mappings. The
 repository config was then updated with the BLE reconnect, pairing, scan, and
 device-state fields. After restart the Gateway reconnected and the final App
 status returned `last_error: null`.
+
+## 3.5 mm output correction
+
+After the display was attached, PulseAudio selected the DP sink as default.
+That sink was muted at 0%, and the running Audio Engine stream was attached to
+it, while the ES8388 analog sink was unmuted. A systemd drop-in now pins
+`CYPHER_AUDIO_DEVICE=es8388`, so display hot-plug cannot redirect playback.
+
+After the Audio Engine restart, its log reported:
+
+```text
+output stream started device=1
+name=rockchip-es8388: dailink-multicodecs ES8323 HiFi-0 (hw:2,0)
+```
+
+The codec headphone path and hardware switch were on, Output 1 was 82%, and a
+direct `snare_impact` request returned `action: one_shot`. The Audio Engine and
+Ring App both remained ready after the test.

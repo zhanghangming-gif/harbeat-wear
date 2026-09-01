@@ -8,11 +8,14 @@ gateway.
 
 - NCS 3.4.0 / Zephyr firmware for `xiao_nrf54l15/nrf54l15/cpuapp`.
 - LSM6DS3TR-C sampling at approximately 208 Hz.
-- Profile v4 Q10 directional multi-prototype classifier.
-- 198-trial held-out result: 93.4% overall; all gesture recalls above 91%;
-  unknown rejection 89.6%, still below the 98% strict Gate 2 target.
+- Profile v5 Q10 directional multi-prototype classifier with punch and
+  wrist-roll completeness gates.
+- Existing 198-trial validation regression: 95.5% overall; all gesture recalls
+  above 91%; unknown rejection 100%. Because this set was inspected while
+  selecting the v5 rule family, a fresh sealed validation split is still
+  required for the strict 98% Gate 2 claim.
 - USB staging loop demonstrated on RK for all four gestures.
-- Formal BLE validation pending until the RK Bluetooth adapter arrives.
+- Secure bonded BLE event/ACK loop demonstrated with the RK gateway.
 
 USER button and board LED currently stand in for touch and haptic hardware.
 The USB audio loop must run on the RK, never on the Windows build computer.
@@ -25,7 +28,7 @@ include/, src/      ring firmware
 tests/              Zephyr suites and Linux host replay gate
 tools/ring-data/    collection, training, replay, and tuning tools
 data/ring-gestures/ captured P01 tuning/validation data
-profiles/           classifier profiles v1-v4
+profiles/           classifier profiles v1-v5
 docs/test-results/  Gate reports and machine-readable replay results
 ```
 

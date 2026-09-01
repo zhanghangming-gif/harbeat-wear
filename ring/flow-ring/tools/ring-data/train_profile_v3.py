@@ -105,9 +105,12 @@ def render_header(profile):
 #define FLOW_RING_GESTURE_PROTOTYPE_COUNT {len(prototypes)}U
 #define FLOW_RING_GESTURE_Q 1024LL
 #define FLOW_RING_PUNCH_MIN_GYRO_NORM_MDPS {round(profile['completeness_gates']['punch_forward']['threshold'])}LL
+#define FLOW_RING_PUNCH_MIN_DURATION_MS {round(profile['completeness_gates']['punch_forward'].get('minimum_duration_ms', 0))}LL
+#define FLOW_RING_PUNCH_MAX_GYRO_X_SIGNED_ANGLE_MDEG {round(profile['completeness_gates']['punch_forward'].get('maximum_threshold', 1000000) * 1000)}LL
 #define FLOW_RING_FLICK_MIN_ACCEL_Z_MG {round(profile['completeness_gates']['flick_up']['threshold'])}LL
 #define FLOW_RING_FLICK_MIN_DURATION_MS {round(profile['completeness_gates']['flick_up'].get('minimum_duration_ms', 0))}LL
 #define FLOW_RING_SWIPE_MIN_GYRO_Z_ANGLE_MDEG {round(profile['completeness_gates']['swipe_side']['threshold'] * 1000)}LL
+#define FLOW_RING_ROLL_MIN_LINEAR_IMPACT_MG {round(profile.get('completeness_gates', {}).get('wrist_roll', {}).get('threshold', 0))}LL
 
 static const int32_t flow_ring_feature_center_q10[FLOW_RING_GESTURE_FEATURE_COUNT] = {{
 \t{row(centers)}
@@ -131,13 +134,16 @@ static const int16_t flow_ring_prototype_q10[FLOW_RING_GESTURE_PROTOTYPE_COUNT][
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Train the experimental directional prototype v3 profile")
+    parser = argparse.ArgumentParser(description="Train an experimental directional prototype profile")
     parser.add_argument("inputs", nargs="+", type=Path)
     parser.add_argument("--base-profile", type=Path, default=Path("profiles/gesture_profile_v1.json"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--header-output", type=Path, required=True)
     parser.add_argument("--profile-version", type=int, default=3)
+    parser.add_argument("--punch-min-duration-ms", type=float, default=0.0)
+    parser.add_argument("--punch-max-gyro-signed-angle-x-deg", type=float)
     parser.add_argument("--flick-min-duration-ms", type=float, default=0.0)
+    parser.add_argument("--roll-min-linear-impact-mg", type=float, default=0.0)
     parser.add_argument("--gesture-prototypes", type=int, default=1)
     parser.add_argument("--unknown-prototypes", type=int, default=3)
     parser.add_argument(
@@ -191,6 +197,7 @@ def main():
         "punch_forward": {
             "feature": "gyro_norm_peak",
             "threshold": percentile([trial["features"]["gyro_norm_peak"] for trial in by_label["punch_forward"]], 0.02),
+            "minimum_duration_ms": args.punch_min_duration_ms,
         },
         "flick_up": {
             "feature": "accel_pos_peak_z",
@@ -202,10 +209,24 @@ def main():
             "threshold": percentile([trial["features"]["gyro_angle_z"] for trial in by_label["swipe_side"]], 0.10),
         },
     }
+    if args.punch_max_gyro_signed_angle_x_deg is not None:
+        gates["punch_forward"].update({
+            "maximum_feature": "gyro_signed_angle_x",
+            "maximum_threshold": args.punch_max_gyro_signed_angle_x_deg,
+        })
+    if args.roll_min_linear_impact_mg > 0.0:
+        gates["wrist_roll"] = {
+            "feature": "linear_impact",
+            "threshold": args.roll_min_linear_impact_mg,
+        }
     profile = {
         "gesture_profile_version": args.profile_version,
         "status": "experimental_candidate_gate2_not_passed",
-        "classifier": "directional_prototype_v4" if args.profile_version >= 4 else "directional_prototype_v3",
+        "classifier": (
+            "directional_prototype_v5" if args.profile_version >= 5
+            else "directional_prototype_v4" if args.profile_version >= 4
+            else "directional_prototype_v3"
+        ),
         "sample_rate_hz": base["sample_rate_hz"],
         "accel_range_g": base["accel_range_g"],
         "gyro_range_dps": base["gyro_range_dps"],

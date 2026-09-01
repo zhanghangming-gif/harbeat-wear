@@ -7,7 +7,7 @@ from pathlib import Path
 from gesture_model import GESTURES, classify, load_profile
 
 
-DEFAULT_PROFILE = Path(__file__).resolve().parents[2] / "profiles" / "gesture_profile_v4.json"
+DEFAULT_PROFILE = Path(__file__).resolve().parents[2] / "profiles" / "gesture_profile_v5.json"
 
 
 def parse_args():
@@ -16,7 +16,7 @@ def parse_args():
     parser.add_argument("--profile", type=Path, default=DEFAULT_PROFILE)
     parser.add_argument("--split", choices=("tuning", "validation", "all"), default="validation")
     parser.add_argument("--report", type=Path)
-    parser.add_argument("--fixed-point", action="store_true", help="Replay the generated Q10 v3 decision parameters")
+    parser.add_argument("--fixed-point", action="store_true", help="Replay the generated Q10 decision parameters")
     return parser.parse_args()
 
 

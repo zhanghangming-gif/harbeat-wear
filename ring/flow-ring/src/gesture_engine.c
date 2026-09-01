@@ -23,6 +23,7 @@ struct sample_stats {
 	int64_t gyro_signed_angle[3];
 	int64_t accel_norm_peak;
 	int64_t gyro_norm_peak;
+	int64_t accel_end_energy;
 };
 
 static struct imu_sample samples[MAX_SAMPLES];
@@ -127,6 +128,9 @@ static void compute_stats(struct sample_stats *stats)
 		}
 		stats->accel_norm_peak = MAX(stats->accel_norm_peak, isqrt64(accel_norm_sq));
 		stats->gyro_norm_peak = MAX(stats->gyro_norm_peak, isqrt64(gyro_norm_sq));
+		if (i >= (sample_count * 4U) / 5U) {
+			stats->accel_end_energy += accel_norm_sq;
+		}
 	}
 }
 
@@ -175,6 +179,29 @@ static int64_t prototype_distance(const int32_t features[FLOW_RING_GESTURE_FEATU
 	}
 	return result;
 }
+
+#if FLOW_RING_GESTURE_PROFILE_VERSION >= 6U
+static bool flick_is_complete(const int32_t features[FLOW_RING_GESTURE_FEATURE_COUNT])
+{
+	int best = -1;
+	int64_t best_distance = INT64_MAX;
+
+	for (int prototype = 0; prototype < FLOW_RING_FLICK_COMPLETION_PROTOTYPE_COUNT;
+	     prototype++) {
+		int64_t distance = 0;
+		for (int feature = 0; feature < FLOW_RING_GESTURE_FEATURE_COUNT; feature++) {
+			int64_t delta = (int64_t)features[feature] -
+				flow_ring_flick_completion_prototype_q10[prototype][feature];
+			distance += delta * delta;
+		}
+		if (distance < best_distance) {
+			best_distance = distance;
+			best = prototype;
+		}
+	}
+	return best >= 0 && flow_ring_flick_completion_label[best] != 0U;
+}
+#endif
 
 void gesture_engine_init(void)
 {
@@ -248,15 +275,41 @@ int gesture_engine_classify(enum ring_gesture *gesture, uint8_t *confidence_q8,
 
 	uint8_t label = flow_ring_prototype_label[best];
 	int64_t gyro_norm_mdps = stats.gyro_norm_peak * 57296LL / 1000000LL;
+	int64_t accel_norm_mg = stats.accel_norm_peak * 100LL / 980665LL;
+#if FLOW_RING_GESTURE_PROFILE_VERSION >= 6U
+	int64_t accel_total_energy = stats.accel_energy[0] + stats.accel_energy[1] +
+				     stats.accel_energy[2];
+	int64_t accel_end_energy_q10 = accel_total_energy > 0
+		? stats.accel_end_energy * FLOW_RING_GESTURE_Q / accel_total_energy
+		: 0;
+#else
 	int64_t accel_pos_z_mg = stats.accel_pos_peak[2] * 100LL / 980665LL;
+#endif
 	int64_t gyro_z_angle_mdeg = stats.gyro_angle[2] * 57296LL / 1000000000000LL;
+	int64_t gyro_x_signed_angle_mdeg = stats.gyro_signed_angle[0] * 57296LL /
+					       1000000000000LL;
 	int64_t duration_ms = (int64_t)(samples[sample_count - 1U].timestamp_us -
 					 samples[0].timestamp_us) / 1000LL;
-	if ((label == RING_GESTURE_PUNCH_FORWARD && gyro_norm_mdps < FLOW_RING_PUNCH_MIN_GYRO_NORM_MDPS) ||
-	    (label == RING_GESTURE_FLICK_UP &&
+	bool incomplete = (label == RING_GESTURE_PUNCH_FORWARD &&
+	     (gyro_norm_mdps < FLOW_RING_PUNCH_MIN_GYRO_NORM_MDPS ||
+	      duration_ms < FLOW_RING_PUNCH_MIN_DURATION_MS ||
+	      gyro_x_signed_angle_mdeg > FLOW_RING_PUNCH_MAX_GYRO_X_SIGNED_ANGLE_MDEG)) ||
+	    (label == RING_GESTURE_WRIST_ROLL &&
+	     accel_norm_mg < FLOW_RING_ROLL_MIN_LINEAR_IMPACT_MG);
+#if FLOW_RING_GESTURE_PROFILE_VERSION >= 6U
+	incomplete = incomplete || (label == RING_GESTURE_FLICK_UP &&
+	     !flick_is_complete(features)) ||
+	    (label == RING_GESTURE_SWIPE_SIDE &&
+	     (gyro_z_angle_mdeg < FLOW_RING_SWIPE_MIN_GYRO_Z_ANGLE_MDEG ||
+	      accel_end_energy_q10 < FLOW_RING_SWIPE_MIN_ACCEL_END_ENERGY_Q10));
+#else
+	incomplete = incomplete || (label == RING_GESTURE_FLICK_UP &&
 	     (accel_pos_z_mg < FLOW_RING_FLICK_MIN_ACCEL_Z_MG ||
 	      duration_ms < FLOW_RING_FLICK_MIN_DURATION_MS)) ||
-	    (label == RING_GESTURE_SWIPE_SIDE && gyro_z_angle_mdeg < FLOW_RING_SWIPE_MIN_GYRO_Z_ANGLE_MDEG)) {
+	    (label == RING_GESTURE_SWIPE_SIDE &&
+	     gyro_z_angle_mdeg < FLOW_RING_SWIPE_MIN_GYRO_Z_ANGLE_MDEG);
+#endif
+	if (incomplete) {
 		*confidence_q8 = 0U;
 		k_mutex_unlock(&lock);
 		return -ENODATA;

@@ -8,19 +8,22 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 REPLAY = ROOT / "tools" / "ring-data" / "replay.py"
-PROFILE = ROOT / "profiles" / "gesture_profile_v4.json"
-INPUTS = sorted((ROOT / "data" / "ring-gestures").glob("*/samples.csv"))
+PROFILE = ROOT / "profiles" / "gesture_profile_v5.json"
+PROFILE_V6 = ROOT / "profiles" / "gesture_profile_v6.json"
+ALL_INPUTS = sorted((ROOT / "data" / "ring-gestures").glob("*/samples.csv"))
+INPUTS = [path for path in ALL_INPUTS if "-V6" not in path.parent.name]
+SEALED_V6_INPUTS = [path for path in ALL_INPUTS if "VALIDATION-V6" in path.parent.name]
 
 
-def run_replay(fixed_point: bool) -> dict:
+def run_replay(fixed_point: bool, profile=PROFILE, inputs=INPUTS) -> dict:
     with tempfile.TemporaryDirectory() as temp_dir:
         report = Path(temp_dir) / "report.json"
         command = [
             sys.executable,
             str(REPLAY),
-            *map(str, INPUTS),
+            *map(str, inputs),
             "--profile",
-            str(PROFILE),
+            str(profile),
             "--split",
             "validation",
             "--report",
@@ -44,19 +47,31 @@ def summary(report: dict) -> dict:
 
 floating = run_replay(False)
 fixed = run_replay(True)
+sealed_v6 = run_replay(False, PROFILE_V6, SEALED_V6_INPUTS)
+sealed_v6_fixed = run_replay(True, PROFILE_V6, SEALED_V6_INPUTS)
 
 assert floating["trial_count"] == 198
-assert floating["overall_accuracy"] >= 0.92
+assert floating["overall_accuracy"] >= 0.95
 assert all(value >= 0.88 for value in floating["recall"].values())
-assert floating["unknown_rejection_rate"] < 0.98, (
-    "Update the Gate 2 report when the strict rejection target is reached"
-)
+assert floating["unknown_rejection_rate"] == 1.0
 assert summary(floating) == summary(fixed)
+assert sealed_v6["trial_count"] == 40
+assert sealed_v6["recall"]["flick_up"] == 1.0
+assert sealed_v6["recall"]["swipe_side"] == 1.0
+assert sealed_v6["unknown_rejection_rate"] == 0.75
+assert summary(sealed_v6) == summary(sealed_v6_fixed)
 
 print(
-    "profile v4 replay PASS: "
+    "profile v5 replay PASS: "
     f"trials={floating['trial_count']} "
     f"accuracy={floating['overall_accuracy']:.1%} "
     f"unknown_rejection={floating['unknown_rejection_rate']:.1%} "
+    "float_q10_match=yes"
+)
+print(
+    "profile v6 sealed replay RECORDED (not accepted): "
+    f"trials={sealed_v6['trial_count']} "
+    f"accuracy={sealed_v6['overall_accuracy']:.1%} "
+    f"unknown_rejection={sealed_v6['unknown_rejection_rate']:.1%} "
     "float_q10_match=yes"
 )

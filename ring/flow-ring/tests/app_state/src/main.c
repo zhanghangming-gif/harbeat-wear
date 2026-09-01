@@ -55,6 +55,22 @@ ZTEST(app_state, test_accepted_event_locks_and_allows_only_one_event_per_touch)
 	zassert_equal(context.state, APP_STATE_IDLE);
 }
 
+ZTEST(app_state, test_release_before_ack_returns_directly_to_idle)
+{
+	struct app_state_context context;
+
+	app_state_init(&context);
+	(void)send_event(&context, APP_STATE_EVENT_TOUCH_ACTIVE, true);
+	(void)send_event(&context, APP_STATE_EVENT_GESTURE_DETECTED, false);
+	zassert_equal(context.state, APP_STATE_EVENT_PENDING);
+	assert_actions(send_event(&context, APP_STATE_EVENT_TOUCH_RELEASED, false),
+		       APP_ACTION_NONE);
+	assert_actions(send_event(&context, APP_STATE_EVENT_ACK_ACCEPTED, false),
+		       APP_ACTION_FEEDBACK_SUCCESS | APP_ACTION_CANCEL_ACK_TIMER |
+		       APP_ACTION_CLEAR_PENDING);
+	zassert_equal(context.state, APP_STATE_IDLE);
+}
+
 ZTEST(app_state, test_indication_is_retried_once)
 {
 	struct app_state_context context;

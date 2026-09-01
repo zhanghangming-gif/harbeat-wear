@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "reader_port": "/dev/serial/by-id/usb-wch.cn_NFC-102_CDC+KB_0123456789-if00",
+  "baud_rate": 115200,
+  "plain_numeric_encoding": "decimal",
+  "reconnect_seconds": 0.5,
+  "waiting_log_seconds": 30.0,
+  "same_tag_debounce_seconds": 2.0,
+  "registry_path": "/var/lib/flow-ring-nfc/rings.json",
+  "event_log_path": "/var/lib/flow-ring-nfc/events.jsonl",
+  "control_socket": "/run/flow-ring-nfc/gateway.sock",
+  "ring_gateway_socket": "/run/cypher/ring-gateway.sock",
+  "ring_gateway_timeout_seconds": 1.0
+}

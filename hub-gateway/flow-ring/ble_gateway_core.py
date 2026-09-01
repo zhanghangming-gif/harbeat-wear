@@ -46,12 +46,25 @@ class BleEventProcessor:
                 self.status["device_id"] = device_id
             if not connected:
                 self.status["last_error"] = "disconnected"
+            elif self.status["last_error"] == "disconnected":
+                # A successful reconnect resolves the transport error. Keep
+                # unrelated configuration/audio errors until their owning
+                # subsystem reports recovery.
+                self.status["last_error"] = None
 
     def update_ring_status(self, payload: dict) -> None:
         with self.lock:
-            for key in ("firmware_version", "gesture_profile_version", "battery_pct", "last_error"):
+            for key in ("firmware_version", "gesture_profile_version", "battery_pct"):
                 if key in payload:
                     self.status[key] = payload[key]
+            if "last_error" in payload:
+                reported_error = payload["last_error"]
+                if self.status["connected"] and reported_error == "disconnected":
+                    # The status characteristic can retain the previous link's
+                    # disconnect reason until the next gesture. The active BLE
+                    # connection is authoritative for this transport error.
+                    reported_error = None
+                self.status["last_error"] = reported_error
 
     def refresh_audio_status(self) -> None:
         try:

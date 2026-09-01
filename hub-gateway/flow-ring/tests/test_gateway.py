@@ -9,6 +9,7 @@ GATEWAY_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(GATEWAY_DIR))
 
 from audio_client import AudioEngineError  # noqa: E402
+from ble_gateway_core import BleEventProcessor  # noqa: E402
 from protocol import ack_line, parse_usb_event  # noqa: E402
 from state_store import BankStore  # noqa: E402
 from usb_serial_gateway import UsbGateway, load_config  # noqa: E402
@@ -144,6 +145,25 @@ class GatewayTests(unittest.TestCase):
             [1, 2, 4, 8, 10],
         )
         self.assertTrue(self.gateway.config["pair"])
+
+    def test_reconnect_clears_only_the_stale_disconnect_error(self):
+        processor = BleEventProcessor(self.gateway.config, self.audio)
+        processor.set_connection(connected=False)
+        self.assertEqual(processor.status["last_error"], "disconnected")
+
+        processor.set_connection(
+            connected=True,
+            paired=True,
+            device_id="F0:10:00:94:15:9E",
+        )
+        self.assertIsNone(processor.status["last_error"])
+
+        processor.update_ring_status({"last_error": "disconnected"})
+        self.assertIsNone(processor.status["last_error"])
+
+        processor.status["last_error"] = "audio_missing"
+        processor.set_connection(connected=True, paired=True)
+        self.assertEqual(processor.status["last_error"], "audio_missing")
 
 
 if __name__ == "__main__":

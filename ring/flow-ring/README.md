@@ -16,6 +16,9 @@ gateway.
   required for the strict 98% Gate 2 claim.
 - USB staging loop demonstrated on RK for all four gestures.
 - Secure bonded BLE event/ACK loop demonstrated with the RK gateway.
+- A separate `firmware/flowring_safe_bringup/` image provides a radio-free
+  first-board test for the custom nRF54L15-QFAA PCB; its 2026-09-10 hardware
+  run passed SWD, RRAM execution, RTT, CPU/RAM/timer, and IMU checks.
 
 USER button and board LED currently stand in for touch and haptic hardware.
 The USB audio loop must run on the RK, never on the Windows build computer.
@@ -29,6 +32,7 @@ tests/              Zephyr suites and Linux host replay gate
 tools/ring-data/    collection, training, replay, and tuning tools
 data/ring-gestures/ captured P01 tuning/validation data
 profiles/           classifier profiles v1-v5
+firmware/           isolated custom-PCB bring-up images
 docs/test-results/  Gate reports and machine-readable replay results
 ```
 

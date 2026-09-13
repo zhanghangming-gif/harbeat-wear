@@ -1,0 +1,76 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	chosen {
+		/delete-property/ zephyr,console;
+		/delete-property/ zephyr,shell-uart;
+		/delete-property/ zephyr,uart-mcumgr;
+		/delete-property/ zephyr,bt-mon-uart;
+		/delete-property/ zephyr,bt-c2h-uart;
+	};
+
+	/*
+	 * GPIO I2C is deliberate for first-board bring-up. It avoids the DK's
+	 * default peripheral pin claims and exercises both PCB traces at 100 kHz.
+	 * The PCB has external 4.7 kohm pull-ups on SDA and SCL.
+	 */
+	imu_i2c: imu-i2c {
+		compatible = "gpio-i2c";
+		status = "okay";
+		clock-frequency = <100000>;
+		sda-gpios = <&gpio2 0 (GPIO_OPEN_DRAIN | GPIO_ACTIVE_HIGH)>;
+		scl-gpios = <&gpio2 1 (GPIO_OPEN_DRAIN | GPIO_ACTIVE_HIGH)>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+
+	zephyr,user {
+		imu-int-gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
+		touch-gpios = <&gpio0 3 GPIO_ACTIVE_HIGH>;
+	};
+};
+
+/* Disable DK functions that would claim custom-PCB pins. */
+&uart20 {
+	status = "disabled";
+};
+
+&spi00 {
+	status = "disabled";
+};
+
+&mx25r64 {
+	status = "disabled";
+};
+
+&pwm20 {
+	status = "disabled";
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+&gpio2 {
+	status = "okay";
+};
+
+/*
+ * PCB crystals use nRF54L15 on-chip load capacitors:
+ * X1: 32 MHz, crystal CL=8 pF -> internal bank setting 15 pF.
+ * X2: 32.768 kHz, crystal CL=9 pF -> internal bank setting 17 pF.
+ */
+&hfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <15000>;
+};
+
+&lfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <17000>;
+};
+
